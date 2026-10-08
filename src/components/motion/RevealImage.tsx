@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef } from "react";
-import Image from "next/image";
+import { useRef, type ReactNode } from "react";
 import clsx from "clsx";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { ease } from "@/lib/motion";
+import { CropImage, type Crop } from "@/components/ui/CropImage";
 
 type RevealImageProps = {
   src: string;
@@ -12,10 +12,14 @@ type RevealImageProps = {
   sizes: string;
   className?: string;
   delay?: number;
+  /** Figma image-fill crop (see CropImage). */
+  crop?: Crop;
+  /** Overlay content (captions, script labels) rendered above the image. */
+  children?: ReactNode;
 };
 
 /** ANIMATION_SPEC §6 image grids: clip reveal on enter + slow 1.05 zoom on hover. Size the box with `className`. */
-export function RevealImage({ src, alt, sizes, className, delay = 0 }: RevealImageProps) {
+export function RevealImage({ src, alt, sizes, className, delay = 0, crop, children }: RevealImageProps) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -32,16 +36,17 @@ export function RevealImage({ src, alt, sizes, className, delay = 0 }: RevealIma
   );
 
   return (
-    <div ref={root} className={clsx("group/img relative overflow-hidden rounded-media", className)}>
-      <div className="reveal-img-inner absolute inset-0">
-        <Image
+    <div ref={root} className={clsx("group/img relative isolate overflow-hidden rounded-media", className)}>
+      <div className="reveal-img-inner absolute inset-0 -z-10">
+        <CropImage
           src={src}
           alt={alt}
-          fill
           sizes={sizes}
-          className="object-cover transition-transform duration-[1200ms] ease-out-expo group-hover/img:scale-105"
+          crop={crop}
+          imgClassName="transition-transform duration-[1200ms] ease-out-expo group-hover/img:scale-105"
         />
       </div>
+      {children}
     </div>
   );
 }

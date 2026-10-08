@@ -27,6 +27,7 @@ const DEFAULT_TITLE_SIZE = "lg:text-[clamp(56px,calc((100vw-var(--spacing-sideba
  */
 export function PageHero({ title, accent, accentIndent = "0em", intro, children, titleSize = DEFAULT_TITLE_SIZE }: PageHeroProps) {
   const root = useRef<HTMLElement>(null);
+  const hasCopy = Boolean(children) || Boolean(intro?.length);
 
   useGSAP(
     () => {
@@ -35,8 +36,8 @@ export function PageHero({ title, accent, accentIndent = "0em", intro, children,
         const tl = gsap.timeline({ delay: 0.15, defaults: { ease: ease.out } });
         tl.from(".hero-hline", { scaleX: 0, duration: dur.lg, stagger: 0.15 })
           .from(".hero-vline", { scaleY: 0, duration: dur.lg }, "<0.2")
-          .from(".hero-title-line", { yPercent: 110, duration: dur.lg, stagger: 0.12 }, 0.25)
-          .fromTo(".hero-copy", { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: ease.soft }, 0.8);
+          .from(".hero-title-line", { yPercent: 110, duration: dur.lg, stagger: 0.12 }, 0.25);
+        if (hasCopy) tl.fromTo(".hero-copy", { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: ease.soft }, 0.8);
       });
       return () => mm.revert();
     },
@@ -44,7 +45,7 @@ export function PageHero({ title, accent, accentIndent = "0em", intro, children,
   );
 
   return (
-    <header ref={root} className="relative overflow-hidden pt-10 pb-xl6 lg:pt-[245px] lg:pb-[57px]">
+    <header ref={root} className={clsx("relative overflow-hidden pt-10 lg:pt-[245px]", hasCopy && "pb-xl6 lg:pb-[57px]")}>
       <div className="relative py-10 lg:flex lg:h-[402px] lg:items-center lg:py-0">
         <span aria-hidden className="hero-hline absolute inset-x-0 top-0 h-px origin-left bg-ink/40" />
         <span aria-hidden className="hero-hline absolute inset-x-0 bottom-0 h-px origin-left bg-ink/40" />
@@ -60,17 +61,19 @@ export function PageHero({ title, accent, accentIndent = "0em", intro, children,
           )}
         </h1>
       </div>
-      <div data-reveal className="hero-copy mt-10 px-gutter lg:mt-[57px] lg:pr-gutter lg:pl-[48px]">
-        {children ?? (
-          <div className="ml-auto max-w-[584px] text-right text-body">
-            {intro?.map((p, i) => (
-              <p key={i} className={i > 0 ? "mt-[1.4em]" : undefined}>
-                {p}
-              </p>
-            ))}
-          </div>
-        )}
-      </div>
+      {hasCopy && (
+        <div data-reveal className="hero-copy mt-10 px-gutter lg:mt-[57px] lg:pr-gutter lg:pl-[48px]">
+          {children ?? (
+            <div className="ml-auto max-w-[584px] text-right text-body">
+              {intro?.map((p, i) => (
+                <p key={i} className={i > 0 ? "mt-[1.4em]" : undefined}>
+                  {p}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </header>
   );
 }

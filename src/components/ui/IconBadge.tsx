@@ -17,12 +17,26 @@ type IconBadgeProps = {
   icon: string;
   ring: Tone;
   className?: string;
-  /** "inner" = 80 ring + 56 white disc + 22 icon (tiles). "solid" = 80 tinted disc, 10px white border + 34 icon (homepage cards). */
-  variant?: "inner" | "solid";
+  /**
+   * "inner" = 80 ring + 56 white disc + 22 icon (tiles). "large" = 100 ring + 70 disc + ~35 icon (Mission/Vision,
+   * values). "solid" = 80 tinted disc, 10px white border + 34 icon (homepage cards).
+   */
+  variant?: "inner" | "large" | "solid";
   iconInset?: boolean;
+  /** Intrinsic icon size for the "large" variant (Figma icons vary 32–37px). */
+  iconSize?: { width: number; height: number };
 };
 
-export function IconBadge({ icon, ring, className, variant = "inner", iconInset }: IconBadgeProps) {
+export function IconBadge({ icon, ring, className, variant = "inner", iconInset, iconSize }: IconBadgeProps) {
+  if (variant === "large") {
+    return (
+      <div className={clsx("flex size-[100px] items-center justify-center rounded-full", ringBg[ring], className)}>
+        <span className="flex size-[70px] items-center justify-center rounded-full bg-white">
+          <Image src={icon} alt="" width={iconSize?.width ?? 35} height={iconSize?.height ?? 35} />
+        </span>
+      </div>
+    );
+  }
   if (variant === "solid") {
     return (
       <div

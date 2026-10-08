@@ -22,6 +22,8 @@
   /* Figma variables `color/grey/12` + `color/orange/7` (Typography: Primary specimen card gradient) */
   --color-grey-12: #221d1e;
   --color-orange-7: #15110f;
+  /* Figma Creative DNA "Curious by Nature" card fill (used at 50%) */
+  --color-cream: #fef8e9;
   --color-transparent: transparent;
   --color-current: currentColor;
 

@@ -29,7 +29,7 @@ function useActiveSection(sections: SubNavSection[]) {
 
 /**
  * Figma sub-menu (Colors 40000535:893): Outfit 18 · gap 8 at x88. Sits at y245 in the hero, then sticks at y120.
- * Inactive items inherit the page colour; active = Green on light/tint, Orange on dark. < 1024px: chip bar.
+ * Inactive items inherit the page colour at 60%; active = Bold, Green on light/tint, Orange on dark. < 1024px: chip bar.
  */
 function useGoTo() {
   const { scrollTo } = useSmoothScroll();
@@ -68,8 +68,8 @@ export function SubNavSidebar({ sections }: SubNavProps) {
                   onClick={() => go(s.id)}
                   aria-current={i === active ? "true" : undefined}
                   className={clsx(
-                    "text-left transition-colors duration-300 hover:text-green",
-                    i === active && (dark ? "text-orange" : "text-green"),
+                    "text-left transition-[color,opacity] duration-300",
+                    i === active ? clsx("font-bold", dark ? "text-orange" : "text-green") : "opacity-60 hover:opacity-100",
                   )}
                 >
                   {s.label}
@@ -107,7 +107,7 @@ export function SubNavChips({ sections }: SubNavProps) {
             onClick={() => go(s.id)}
             aria-current={i === active ? "true" : undefined}
             className={clsx(
-              "shrink-0 rounded-full border px-4 py-1.5 text-body-3 whitespace-nowrap transition-colors",
+              "min-h-11 shrink-0 rounded-full border px-4 text-body-3 whitespace-nowrap transition-colors",
               i === active ? "border-green bg-green text-white" : "border-ink/20",
             )}
           >

@@ -14,14 +14,17 @@ Status: ⬜ todo · 🟨 in progress · ✅ done · 🟪 draft (design not final
 
 ## Push log
 - `2a89082` feat(brand): SVG wordmark, Brand OS and footer antler replace PNG/per-letter assets
+- `ada0cdd` feat(shell): inner page shell — sidebar navbar, sliding sub-nav, section colour transitions, mask-reveal hero, toast
+- `e1127b6` feat(colors): Brand Colors page — swatch fly-in, tilt, copy HEX toast, scramble numbers, color rules
 
 ## Global
 - ✅ Navbar `40000595:306` (+ hide on scroll down / show on up, blur backdrop) — `components/layout/Navbar.tsx`
 - 🟪 Menu overlay `40000535:1817` + hover from `108:205` (others dim 40% + blur 3.1px, sub-links stagger in) — design not marked final
 - ✅ Footer `40000595:423` (antler mask "draw" sweep on enter, magnetic Back to top → Lenis scrollTo 0)
-- ✅ InnerPageShell (436px sidebar per Figma divider x=436, sticky SubNav, chip bar < 1024px), ShellSection, PageHero, Button, IconBadge/IconBadgeCard, MacPopup
+- ✅ InnerPageShell (440px sidebar, divider, page bg/text colour interpolates between section themes on scroll), ShellSection (data-theme light/dark/tint), SubNavSidebar (y245 → sticky y120, sliding indicator, green/orange) + SubNavChips (< 1024px), PageHero (mask line reveal, optional accent line, custom content slot), SectionTitle, Toast (`showToast`), Button, IconBadge/IconBadgeCard, MacPopup
 - ✅ AudioToggle ("Play audio version" / "Pause audio version", equalizer bars, hidden where `audioByRoute` has no file)
-- ⬜ Inner-page navbar variant (Figma inner pages: no bottom border, divider runs through navbar) — do with first inner page
+- ✅ Inner-page navbar variant ≥1024 (Figma 40000535:903): logo + hamburger fixed in the sidebar, search top-right (scrolls away), no audio/border. < 1024 = homepage bar.
+- ℹ️ Prefetch 404s in console for `/what-were-about`, `/how-we-sound`, `/how-we-look`, `/the-good-stuff` until those pages exist.
 - ✅ SmoothScroll (Lenis↔ScrollTrigger, `ScrollTrigger.refresh()` after fonts + window load), RevealText (SplitText line mask), Parallax, Magnetic, Cursor, Marquee (velocity, currently unused), PageTransition + TransitionLink — all reduced-motion aware
 - ✅ No preloader (per ANIMATION_REFERENCE_ZOE — intro plays straight on the hero)
 
@@ -43,7 +46,7 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 | How We Sound | 40000535:2003 | ✅ | ⬜ |
 | How We Look | 40000535:2357 | ✅ | ⬜ |
 | Our Logo | 40000535:2521 | ✅ | ⬜ |
-| Brand Colors | 40000535:885 | ✅ | ⬜ |
+| Brand Colors | 40000535:885 | ✅ | ✅ `/how-we-look/colors` |
 | Typography | 40000535:1022 | ✅ | ⬜ |
 | Visual Style | 40000535:2940 | ✅ | ⬜ |
 | Brand Applications | 40000535:811 | ✅ | ⬜ |
@@ -61,5 +64,8 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 - MacPopup bg in Figma is `#211C1D` (not a token) → built with Ink `#191516`. OK, or add a token?
 - Who We Are card body uses Figma variable `text/muted #6B7280` — added as `--color-muted` (wasn't in DESIGN_TOKENS.md).
 - Image alt texts aren't in Figma — written descriptively for accessibility; Zoe to confirm.
-- Sidebar width: brief says 440px, Figma divider sits at x=436 → used 436.
+- ~~Sidebar width 436 vs 440~~ → resolved: 440 (Arpan).
+- Tokens added from Figma variables/values (not in DESIGN_TOKENS.md): `stroke-1 #8AC1C2` (`stroke-fill/stroke-1`), `radius-swatch 20`, `radius-panel 32` (Colors page).
+- Colors: Neutrals subtitle repeats the Secondary one ("For variety, accents, and a little more personality.") in Figma — copied as-is, likely placeholder; Zoe to confirm.
+- Copy-HEX toast text "Copied #XXXXXX" comes from ANIMATION_SPEC §6 (not in Figma).
 - Font-size toggle component (`120:360`) exists — confirm if needed in navbar.

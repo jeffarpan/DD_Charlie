@@ -13,7 +13,7 @@ const PLAY_DELAY_MS = 490;
  * "deerdesigner" wordmark + "Brand OS" (Figma 40000595:331, 680.9×224).
  * Plays Zoe's logo-reveal video (1920×1080, white bg). Its final-frame lockup spans x122–1742 / y292–760, which is
  * cropped onto Figma's visible lockup (top ~27.4px into the 224px frame); multiply blends the white away.
- * Reduced motion or blocked autoplay → the static vector lockup.
+ * Mouse hover replays it once it has finished. Reduced motion or blocked autoplay → the static vector lockup.
  */
 export function BrandLockup({ className, title }: { className?: string; title: string }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -32,8 +32,19 @@ export function BrandLockup({ className, title }: { className?: string; title: s
     return () => window.clearTimeout(id);
   }, []);
 
+  const replay = () => {
+    const v = video.current;
+    if (!v || !v.ended) return;
+    v.currentTime = 0;
+    v.play().catch(() => {});
+  };
+
   return (
-    <div className={clsx("brand-lockup relative aspect-[680.908/224]", className)} data-reveal>
+    <div
+      className={clsx("brand-lockup relative aspect-[680.908/224]", className)}
+      data-reveal
+      onPointerEnter={(e) => e.pointerType === "mouse" && replay()}
+    >
       <h1 className="sr-only">{title}</h1>
       {staticLockup ? (
         <>

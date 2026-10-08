@@ -8,6 +8,10 @@ import { HomeCard } from "./HomeCard";
 import { PrincipleCards } from "./PrincipleCards";
 
 const LAST = cards.length - 1;
+/** Extra space (× viewport width) between the leaving card stack and the incoming headline. */
+const GAP = 0.05;
+/** Headline travel after the stack has left — ≈ the remaining distance at the exit speed (1 viewport per 1.6). */
+const TRAVEL = 2.2;
 
 /**
  * ANIMATION_REFERENCE_ZOE §B–§E: card rises over the dimming hero → folder-tab stack (previous cards keep a
@@ -53,7 +57,7 @@ export function CardsStage() {
 
           const tl = gsap.timeline({ defaults: { ease: "none" } });
           wraps.forEach((w, i) => tl.set(w, { y: () => waitY(i, 0) }, 0));
-          tl.set(track, { x: () => window.innerWidth, y: () => vh() * 0.42 - text.offsetHeight / 2 }, 0);
+          tl.set(track, { y: () => vh() * 0.42 - text.offsetHeight / 2 }, 0);
           if (lg) tl.set(".ways-content > p, .principle-card", { autoAlpha: 0, y: 40 }, 0);
 
           // §C — folder-tab stack
@@ -64,15 +68,22 @@ export function CardsStage() {
             if (wraps[k + 1]) tl.to(wraps[k + 1], { y: () => waitY(k + 1, k), duration: 1, ease: "power1.inOut" }, at);
           }
 
-          // §D — stack slides out left, headline travels in from the right and rests on "…ways to use it."
-          tl.to(".deck", { x: () => -window.innerWidth * 1.15, duration: 1.6, ease: "power1.in" }, LAST);
-          tl.to(track, { x: () => window.innerWidth * (1342 / 1440) - text.offsetWidth, duration: 2.6 }, LAST + 0.2);
+          // §D — stack slides out left with the headline following at the same speed, so a fixed gap (one gutter + GAP)
+          // separates the last card's edge from "One"; once the stack is gone the headline keeps that speed and rests on
+          // "…ways to use it."
+          const W = () => window.innerWidth;
+          const EXIT = 1.6;
+          tl.set(track, { x: () => W() * (1 + GAP) }, 0);
+          tl.to(".deck", { x: () => -W(), duration: EXIT }, LAST);
+          tl.to(track, { x: () => W() * GAP, duration: EXIT }, LAST);
+          tl.to(track, { x: () => W() * (1342 / 1440) - text.offsetWidth, duration: TRAVEL }, LAST + EXIT);
+          const settle = LAST + EXIT + TRAVEL;
 
           // §E — desktop: headline settles to the top, subtitle fades in, principles rise with a stagger.
           if (lg) {
-            tl.to(track, { y: () => vh() * (118 / 809), duration: 0.8, ease: ease.soft }, LAST + 2.8);
-            tl.to(".ways-content > p", { autoAlpha: 1, y: 0, duration: 0.5, ease: ease.soft }, LAST + 3.1);
-            tl.to(".principle-card", { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.15, ease: ease.soft }, LAST + 3.3);
+            tl.to(track, { y: () => vh() * (118 / 809), duration: 0.8, ease: ease.soft }, settle);
+            tl.to(".ways-content > p", { autoAlpha: 1, y: 0, duration: 0.5, ease: ease.soft }, settle + 0.3);
+            tl.to(".principle-card", { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.15, ease: ease.soft }, settle + 0.5);
             tl.to({}, { duration: 0.4 });
           }
 

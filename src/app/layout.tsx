@@ -4,6 +4,8 @@ import { dmSerif, mrDafoe, outfit } from "@/lib/fonts";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { Cursor } from "@/components/motion/Cursor";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,7 +22,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <SmoothScroll>
           <PageTransition>
+            <SiteHeader />
             {children}
+            <Footer />
             <Cursor />
           </PageTransition>
         </SmoothScroll>

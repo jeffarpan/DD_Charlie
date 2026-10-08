@@ -11,9 +11,12 @@ Status: ⬜ todo · 🟨 in progress · ✅ done · 🟪 draft (design not final
 - ⬜ Connected to Vercel, link sent to Zoe
 
 ## Global
-- ⬜ Navbar (+ hide/show on scroll)
-- ⬜ Menu overlay
-- ⬜ Footer (antler + back to top)
+- ✅ Navbar `40000595:306` (+ hide on scroll down / show on up, blur backdrop) — `components/layout/Navbar.tsx`
+- 🟪 Menu overlay `40000535:1817` + hover from `108:205` (others dim 40% + blur 3.1px, sub-links stagger in) — design not marked final
+- ✅ Footer `40000595:423` (antler mask "draw" sweep on enter, magnetic Back to top → Lenis scrollTo 0)
+- ✅ InnerPageShell (436px sidebar per Figma divider x=436, sticky SubNav, chip bar < 1024px), ShellSection, PageHero, Button, IconBadge/IconBadgeCard, MacPopup
+- ✅ AudioToggle ("Play audio version" / "Pause audio version", equalizer bars, hidden where `audioByRoute` has no file)
+- ⬜ Inner-page navbar variant (Figma inner pages: no bottom border, divider runs through navbar) — do with first inner page
 - ✅ SmoothScroll (Lenis↔ScrollTrigger), RevealText (SplitText line mask), Parallax, Magnetic, Cursor, Marquee (velocity), PageTransition + TransitionLink — all reduced-motion aware
 - ⬜ Preloader / logo reveal
 - ⬜ Audio toggle
@@ -39,5 +42,10 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 ## Open questions
 - Downloadable files (font package, logos) for The Good Stuff — not received yet.
 - Search icon in navbar — what does it search? (assume: page/section quick search)
-- Menu component sub-links (copy file `108:205`) follow the OLD sitemap — confirm with Zoe which sub-links to show.
+- Menu component sub-links (copy file `108:205`) follow the OLD sitemap — confirm with Zoe which sub-links to show. **Current build:** child pages from SITEMAP.md (What We're About → Who We Are; How We Look → Logo/Colors/Typography/Visual Style/Brand Applications; How We Sound & The Good Stuff → none).
+- Logo is only available as a 359×71 PNG in Figma (`Deer-Designer---Horizontal…` image fill) — looks soft at 2×/hero size. Need the **SVG logo** (green + white). Preloader uses the video fallback until then.
+- MacPopup bg in Figma is `#211C1D` (not a token) → built with Ink `#191516`. OK, or add a token?
+- Who We Are card body uses Figma variable `text/muted #6B7280` — added as `--color-muted` (wasn't in DESIGN_TOKENS.md).
+- Image alt texts aren't in Figma — written descriptively for accessibility; Zoe to confirm.
+- Sidebar width: brief says 440px, Figma divider sits at x=436 → used 436.
 - Font-size toggle component (`120:360`) exists — confirm if needed in navbar.

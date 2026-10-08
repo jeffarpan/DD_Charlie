@@ -21,13 +21,19 @@ export function Cursor() {
     if (!enabled || !dot.current || !ring.current) return;
     const d = dot.current;
     const r = ring.current;
-    gsap.set([d, r], { xPercent: -50, yPercent: -50 });
+    gsap.set([d, r], { xPercent: -50, yPercent: -50, autoAlpha: 0 });
+    let shown = false;
     const dx = gsap.quickTo(d, "x", { duration: 0.1 });
     const dy = gsap.quickTo(d, "y", { duration: 0.1 });
     const rx = gsap.quickTo(r, "x", { duration: 0.45, ease: "power3.out" });
     const ry = gsap.quickTo(r, "y", { duration: 0.45, ease: "power3.out" });
 
     const onMove = (e: PointerEvent) => {
+      if (!shown) {
+        shown = true;
+        gsap.set([d, r], { x: e.clientX, y: e.clientY });
+        gsap.to([d, r], { autoAlpha: 1, duration: 0.2 });
+      }
       dx(e.clientX);
       dy(e.clientY);
       rx(e.clientX);

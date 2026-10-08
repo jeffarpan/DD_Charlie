@@ -57,6 +57,16 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+:root {
+  --nav-h: 80px;
+}
+@media (min-width: 1024px) {
+  :root {
+    /* Figma Navbar: py 50 + 52 + 1px border */
+    --nav-h: 153px;
+  }
+}
+
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
@@ -116,6 +126,13 @@ html.lenis body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.2s !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@keyframes menu-sub-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }
 

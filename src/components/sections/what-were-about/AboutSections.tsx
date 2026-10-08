@@ -1,5 +1,5 @@
-import Image from "next/image";
 import clsx from "clsx";
+import { TintCard } from "@/components/ui/TintCard";
 import { ShellSection } from "@/components/layout/InnerPageShell";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { IconBadgeCard } from "@/components/ui/IconBadgeCard";
@@ -61,8 +61,6 @@ export function MissionVision() {
   );
 }
 
-const dnaTone = { cream: "bg-cream/50", coral: "bg-light-3", lilac: "bg-light-2/50" } as const;
-
 /** Figma Our Creative DNA 40000535:687: title + lead (776w), 80px gap, 2 tinted cards + 1 full-width card, gap 25. */
 export function CreativeDna() {
   const s = aboutSections[3];
@@ -71,15 +69,7 @@ export function CreativeDna() {
       <SectionTitle title={creativeDna.title} lead={creativeDna.lead} className="max-w-[776px]" />
       <StaggerReveal className="mt-12 grid gap-[25px] md:mt-20 md:grid-cols-2">
         {creativeDna.cards.map((c, i) => (
-          <article
-            key={c.title}
-            data-reveal
-            className={clsx("flex flex-col gap-[10px] rounded-tile p-8", dnaTone[c.tone], i === 2 && "md:col-span-2")}
-          >
-            <Image src={c.icon.src} alt="" width={c.icon.width} height={c.icon.height} />
-            <h3 className="text-h6 font-semibold">{c.title}</h3>
-            <p className="text-body-2 text-muted">{c.body}</p>
-          </article>
+          <TintCard key={c.title} {...c} className={clsx(i === 2 && "md:col-span-2")} />
         ))}
       </StaggerReveal>
     </ShellSection>

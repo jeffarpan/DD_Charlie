@@ -25,13 +25,15 @@ type IconBadgeProps = {
   iconInset?: boolean;
   /** Intrinsic icon size for the "large" variant (Figma icons vary 32–37px). */
   iconSize?: { width: number; height: number };
+  /** Inner disc colour for the "large" variant (Figma Words we avoid: Light 3). */
+  disc?: Tone;
 };
 
-export function IconBadge({ icon, ring, className, variant = "inner", iconInset, iconSize }: IconBadgeProps) {
+export function IconBadge({ icon, ring, className, variant = "inner", iconInset, iconSize, disc = "white" }: IconBadgeProps) {
   if (variant === "large") {
     return (
       <div className={clsx("flex size-[100px] items-center justify-center rounded-full", ringBg[ring], className)}>
-        <span className="flex size-[70px] items-center justify-center rounded-full bg-white">
+        <span className={clsx("flex size-[70px] items-center justify-center rounded-full", ringBg[disc])}>
           <Image src={icon} alt="" width={iconSize?.width ?? 35} height={iconSize?.height ?? 35} />
         </span>
       </div>

@@ -51,7 +51,10 @@ export function SubNavSidebar({ sections }: SubNavProps) {
   return (
       <aside className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-sidebar lg:block">
         <nav aria-label="On this page" className="pointer-events-auto sticky top-[120px] mt-[245px] pl-gutter">
-          <ul ref={list} className="relative flex flex-col gap-xs text-body">
+          <ul
+            ref={list}
+            className={clsx("relative flex flex-col gap-xs text-body", dark ? "motion-reduce:text-white" : "motion-reduce:text-ink")}
+          >
             <span
               aria-hidden
               className={clsx(

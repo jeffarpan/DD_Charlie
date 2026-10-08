@@ -21,6 +21,8 @@ type PageHeroProps = {
   titleIndent?: string;
   /** Accent on the same line as the title (Figma Who We Are: "Who We Are"). */
   inline?: boolean;
+  /** Position of the vertical grid line (Figma: x1352 = right gutter on most pages; How We Sound x1176). */
+  vline?: string;
 };
 
 const DEFAULT_TITLE_SIZE = "lg:text-[clamp(56px,calc((100vw-var(--spacing-sidebar))*0.16),160px)]";
@@ -38,6 +40,7 @@ export function PageHero({
   titleSize = DEFAULT_TITLE_SIZE,
   titleIndent = "lg:pl-[48px]",
   inline,
+  vline = "right-gutter",
 }: PageHeroProps) {
   const root = useRef<HTMLElement>(null);
   const hasCopy = Boolean(children) || Boolean(intro?.length);
@@ -62,7 +65,7 @@ export function PageHero({
       <div className="relative py-10 lg:flex lg:h-[402px] lg:items-center lg:py-0">
         <span aria-hidden className="hero-hline absolute inset-x-0 top-0 h-px origin-left bg-ink/40" />
         <span aria-hidden className="hero-hline absolute inset-x-0 bottom-0 h-px origin-left bg-ink/40" />
-        <span aria-hidden className="hero-vline absolute inset-y-0 right-gutter hidden w-px origin-top bg-ink/40 lg:block" />
+        <span aria-hidden className={clsx("hero-vline absolute inset-y-0 hidden w-px origin-top bg-ink/40 lg:block", vline)} />
         <h1 className={clsx("px-gutter font-serif text-[clamp(48px,15vw,96px)] leading-[0.84]", titleIndent, titleSize)}>
           <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
             <span className="hero-title-line block">

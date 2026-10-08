@@ -27,6 +27,7 @@ Status: ⬜ todo · 🟨 in progress · ✅ done · 🟪 draft (design not final
 - `edf9227` feat(visual-style): photography collage (clip reveals), iconography row (icon pop), brush blobs / line art / accents panels
 - `9f09a69` feat(brand-applications): tabbed bento — Website, Social Media (live HTML story/post/profile mockups), Presentations & Pitch Decks, Print Media; ARIA tabs (arrows/Home/End), each tab has its SITEMAP URL (replaceState, no reload)
 - `fd9cf22` feat(good-stuff): The Good Stuff (draft) — live search + Category filter over 8 asset cards (hidden-not-unmounted so reveals stay intact), Format/Use disabled, Download All aria-disabled
+- `b336940` fix(navbar): all sizes driven by --nav-py/--nav-ctl/--nav-logo/--nav-gap = clamp(min, Figma/1440 vw, Figma) — exact Figma at ≥1440 (152px bar, logo 202×40 @x88, controls 52 @y50, label 16px); proportional below; <768 compact 65px bar (logo 31, icon-only audio 40, search 40). Gutter clamp(16px, 6.111vw, 88px) so 1440 = 88. Hero dim-pin start clamped to ≥0 (short heroes were pinned bottom-aligned → 63px gap at 1024). MacPopup watermark max-w-none (next/image warning). SpecimenCard ref was never attached → Typography GSAP 'target not found' + no specimen animation.
 
 ## Global
 - ✅ Navbar `40000595:306` (+ hide on scroll down / show on up, blur backdrop) — `components/layout/Navbar.tsx`

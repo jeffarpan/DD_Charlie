@@ -17,15 +17,22 @@ Status: ⬜ todo · 🟨 in progress · ✅ done · 🟪 draft (design not final
 - ✅ InnerPageShell (436px sidebar per Figma divider x=436, sticky SubNav, chip bar < 1024px), ShellSection, PageHero, Button, IconBadge/IconBadgeCard, MacPopup
 - ✅ AudioToggle ("Play audio version" / "Pause audio version", equalizer bars, hidden where `audioByRoute` has no file)
 - ⬜ Inner-page navbar variant (Figma inner pages: no bottom border, divider runs through navbar) — do with first inner page
-- ✅ SmoothScroll (Lenis↔ScrollTrigger), RevealText (SplitText line mask), Parallax, Magnetic, Cursor, Marquee (velocity), PageTransition + TransitionLink — all reduced-motion aware
-- ⬜ Preloader / logo reveal
-- ⬜ Audio toggle
+- ✅ SmoothScroll (Lenis↔ScrollTrigger, `ScrollTrigger.refresh()` after fonts + window load), RevealText (SplitText line mask), Parallax, Magnetic, Cursor, Marquee (velocity, currently unused), PageTransition + TransitionLink — all reduced-motion aware
+- ✅ No preloader (per ANIMATION_REFERENCE_ZOE — intro plays straight on the hero)
 
 ## Pages — FINAL status verified from Figma copy file (green 170x170 squares above frames)
 Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 | Page | Node | Final? | Status |
 |---|---|---|---|
-| Final Homepage (+ Cards 2–4, One Brand `40000605:2701`) | 40000595:303 | ✅ | ⬜ |
+| Final Homepage (+ Cards 2–4, One Brand `40000605:2701`) | 40000595:303 | ✅ | ✅ (awaiting Zoe review) |
+
+### Homepage motion (ANIMATION_REFERENCE_ZOE §A–F)
+- A `HomeHero`: grid lines draw → desk clip-wipe from left → collage wipe from right → lockup slides in from left inside mask → copy fades up (expo.out, 0.12s stagger).
+- B hero pinned one viewport (`pinSpacing:false`) and dims/scales out while card 1 fades + rises over it.
+- C `CardsStage`: folder-tab stack, all widths (strip 14px ≥1024, 10px below), next badge peeks at bottom, inner image parallax, `scrub:1`.
+- D deck slides left while the headline travels in and rests on "…ways to use it." (velocity skew).
+- E desktop: headline settles to the top, subtitle fades, principles rise (stagger, 40px). <1024: `WaysFlow` reveals them in flow after the pin.
+- Reduced motion: `HomeStatic` (no pin, content in flow). Hover: card lift, image scale 1.05, magnetic CTAs.
 | What We're About | 40000535:588 | ✅ | ⬜ |
 | Who We Are | 40000535:724 | ✅ | ⬜ |
 | How We Sound | 40000535:2003 | ✅ | ⬜ |
@@ -43,7 +50,8 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 - Downloadable files (font package, logos) for The Good Stuff — not received yet.
 - Search icon in navbar — what does it search? (assume: page/section quick search)
 - Menu component sub-links (copy file `108:205`) follow the OLD sitemap — confirm with Zoe which sub-links to show. **Current build:** child pages from SITEMAP.md (What We're About → Who We Are; How We Look → Logo/Colors/Typography/Visual Style/Brand Applications; How We Sound & The Good Stuff → none).
-- Logo is only available as a 359×71 PNG in Figma (`Deer-Designer---Horizontal…` image fill) — looks soft at 2×/hero size. Need the **SVG logo** (green + white). Preloader uses the video fallback until then.
+- Logo is only available as a 359×71 PNG in Figma (`Deer-Designer---Horizontal…` image fill) — looks soft at 2×/hero size. Need the **SVG logo** (green + white).
+- Mobile/tablet homepage has no Figma design — card stack layout (column, smaller padding/badges, 15px body) is our responsive call; Zoe to confirm.
 - MacPopup bg in Figma is `#211C1D` (not a token) → built with Ink `#191516`. OK, or add a token?
 - Who We Are card body uses Figma variable `text/muted #6B7280` — added as `--color-muted` (wasn't in DESIGN_TOKENS.md).
 - Image alt texts aren't in Figma — written descriptively for accessibility; Zoe to confirm.

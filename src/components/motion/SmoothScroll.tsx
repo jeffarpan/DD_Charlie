@@ -25,6 +25,14 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
+    const refresh = () => ScrollTrigger.refresh();
+    document.fonts?.ready.then(refresh);
+    if (document.readyState === "complete") refresh();
+    else window.addEventListener("load", refresh, { once: true });
+    return () => window.removeEventListener("load", refresh);
+  }, []);
+
+  useEffect(() => {
     if (prefersReducedMotion()) return;
 
     const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });

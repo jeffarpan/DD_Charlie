@@ -5,8 +5,7 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { Cursor } from "@/components/motion/Cursor";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { Footer } from "@/components/layout/Footer";
-import "./globals.css";
+import { Footer } from "@/components/layout/Footer";import "./globals.css";
 
 export const metadata: Metadata = {
   title: "DD Brand OS — Deer Designer",

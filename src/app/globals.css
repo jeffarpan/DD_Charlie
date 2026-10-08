@@ -38,6 +38,9 @@
   --color-mock-url: #b9b4b2;
   --color-mock-pill: #1f3a3b;
   --color-mock-pill-text: #6fc3c4;
+  /* Figma How We Look: logo construction card fill (40000535:2422) + brush panel stroke (40000605:2894) */
+  --color-black: #000000;
+  --color-light-stroke: #e3eeee;
   --color-transparent: transparent;
   --color-current: currentColor;
 

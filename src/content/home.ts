@@ -83,8 +83,8 @@ export const ways = {
   subline: "The rules are here to keep us consistent, not to kill the fun.", // 40000605:2651
   principles: [
     // 40000605:2652
-    { title: "Know the foundations", tone: "light-1", ring: "page", icon: "/images/home/icon-search.svg" },
-    { title: "Use your judgment", tone: "light-3", ring: "light-3", icon: "/images/home/icon-handshake.svg" },
-    { title: "Make something good", tone: "light-2", ring: "light-2", icon: "/images/home/icon-cog.svg" },
+    { title: "Know the\nfoundations", tone: "light-1", ring: "page", icon: "/images/home/icon-search.svg" },
+    { title: "Use your\njudgment", tone: "light-3", ring: "light-3", icon: "/images/home/icon-handshake.svg" },
+    { title: "Make something\ngood", tone: "light-2", ring: "light-2", icon: "/images/home/icon-cog.svg" },
   ],
 } as const;

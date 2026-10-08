@@ -60,13 +60,13 @@ export function CardsStage() {
           for (let k = 1; k <= LAST; k++) {
             const at = k - 1;
             tl.to(wraps[k], { y: 0, duration: 1, ease: "power1.inOut" }, at);
-            tl.fromTo(wraps[k].querySelector(".card-media-inner"), { yPercent: 14 }, { yPercent: 0, duration: 1 }, at);
+            tl.fromTo(wraps[k].querySelector(".card-media-inner"), { yPercent: 8, scale: 1.16 }, { yPercent: 0, scale: 1, duration: 1 }, at);
             if (wraps[k + 1]) tl.to(wraps[k + 1], { y: () => waitY(k + 1, k), duration: 1, ease: "power1.inOut" }, at);
           }
 
           // §D — stack slides out left, headline travels in from the right and rests on "…ways to use it."
           tl.to(".deck", { x: () => -window.innerWidth * 1.15, duration: 1.6, ease: "power1.in" }, LAST);
-          tl.to(track, { x: () => window.innerWidth * (1342 / 1440) - track.scrollWidth, duration: 2.6 }, LAST + 0.2);
+          tl.to(track, { x: () => window.innerWidth * (1342 / 1440) - text.offsetWidth, duration: 2.6 }, LAST + 0.2);
 
           // §E — desktop: headline settles to the top, subtitle fades in, principles rise with a stagger.
           if (lg) {
@@ -101,7 +101,7 @@ export function CardsStage() {
       aria-label={ways.headline}
       className="relative z-10 h-svh overflow-hidden [--deck-bottom:20px] [--deck-strip:10px] [--deck-top:40px] motion-reduce:hidden sm:[--deck-top:52px] lg:[--deck-bottom:28px] lg:[--deck-strip:14px] lg:[--deck-top:56px]"
     >
-      <div className="deck absolute inset-0">
+      <div className="deck absolute inset-0 z-20">
         {cards.map((card, i) => (
           <div
             key={card.id}
@@ -117,7 +117,7 @@ export function CardsStage() {
         ))}
       </div>
 
-      <div className="ways-track absolute top-0 left-0 z-10 will-change-transform">
+      <div className="ways-track absolute top-0 left-0 z-10">
         <p className="ways-text font-serif text-[clamp(72px,14.58vw,210px)] leading-[0.89] whitespace-nowrap">{ways.headline}</p>
       </div>
 

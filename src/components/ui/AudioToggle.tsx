@@ -70,7 +70,7 @@ export function AudioToggle({ className }: { className?: string }) {
               ))}
             </span>
           ) : (
-            <Image src="/images/icons/volume.svg" alt="" width={20} height={20} />
+            <Image src="/images/icons/volume.svg" alt="" width={20} height={20} loading="eager" />
           )}
         </span>
       </button>

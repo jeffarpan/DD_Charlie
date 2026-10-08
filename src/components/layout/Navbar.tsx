@@ -50,7 +50,7 @@ function LogoAndBurger({ menuOpen, onMenuToggle }: NavbarProps) {
 function SearchButton() {
   return (
     <button type="button" aria-label={navbar.searchLabel} className="size-[var(--nav-ctl)] shrink-0">
-      <Image src="/images/icons/search.svg" alt="" width={52} height={52} className="size-full" />
+      <Image src="/images/icons/search.svg" alt="" width={52} height={52} loading="eager" className="size-full" />
     </button>
   );
 }

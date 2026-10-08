@@ -58,12 +58,13 @@ export function HomeCard({ card, flow = false, className }: HomeCardProps) {
           flow && "max-lg:aspect-[4/3] max-lg:flex-none",
         )}
       >
-        <div className="card-media-inner absolute -inset-y-[6%] inset-x-0">
+        <div className="card-media-inner absolute inset-0">
           <CropImage
             src={card.image.src}
             alt={card.image.alt}
             crop={card.image.crop}
             sizes="(min-width:1024px) 37vw, 100vw"
+            eager={!flow}
             className="transition-transform duration-1000 ease-out-expo group-hover/card:scale-105"
           />
         </div>

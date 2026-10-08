@@ -41,11 +41,17 @@ export function HomeHero() {
             0.25 + STEP * 5,
           );
 
-        gsap.to(".hero-photo-parallax", {
-          yPercent: (i) => (i === 0 ? 10 : -14),
-          ease: "none",
-          scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
-        });
+        // Wrappers match the Figma frames exactly; scale ≥ 1 + 2·|shift| so no edge is ever exposed.
+        gsap.fromTo(
+          ".hero-photo-parallax",
+          { yPercent: 0, scale: 1 },
+          {
+            yPercent: (i) => (i === 0 ? 6 : -6),
+            scale: 1.12,
+            ease: "none",
+            scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 1 },
+          },
+        );
 
         // §B — hold the hero for one viewport while the first card rises over it, dimming it out.
         gsap.to(".hero-inner", {
@@ -78,7 +84,7 @@ export function HomeHero() {
         {/* Left column */}
         <div className="relative">
           <div className="hero-desk relative aspect-[947/402] overflow-hidden max-lg:aspect-[4/3]" data-reveal>
-            <div className="hero-photo-parallax absolute -inset-y-[8%] inset-x-0">
+            <div className="hero-photo-parallax absolute inset-0">
               <CropImage
                 className="hero-photo-inner"
                 src={hero.images.desk.src}
@@ -112,7 +118,7 @@ export function HomeHero() {
             className="hero-line-y absolute top-[27.92vw] bottom-0 left-0 hidden w-px origin-top bg-ink/40 lg:block"
           />
           <div className="hero-mood relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-[27.92vw]" data-reveal>
-            <div className="hero-photo-parallax absolute -inset-y-[8%] inset-x-0 lg:right-auto lg:w-[111.36%]">
+            <div className="hero-photo-parallax absolute inset-0 lg:right-auto lg:w-[111.36%]">
               <CropImage
                 className="hero-photo-inner"
                 src={hero.images.moodboard.src}

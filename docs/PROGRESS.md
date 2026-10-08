@@ -14,7 +14,7 @@ Status: ⬜ todo · 🟨 in progress · ✅ done · 🟪 draft (design not final
 - ⬜ Navbar (+ hide/show on scroll)
 - ⬜ Menu overlay
 - ⬜ Footer (antler + back to top)
-- ⬜ SmoothScroll, Cursor, Magnetic, RevealText, Parallax, Marquee, PageTransition
+- ✅ SmoothScroll (Lenis↔ScrollTrigger), RevealText (SplitText line mask), Parallax, Magnetic, Cursor, Marquee (velocity), PageTransition + TransitionLink — all reduced-motion aware
 - ⬜ Preloader / logo reveal
 - ⬜ Audio toggle
 

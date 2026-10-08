@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import clsx from "clsx";
 import { dmSerif, mrDafoe, outfit } from "@/lib/fonts";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { PageTransition } from "@/components/motion/PageTransition";
+import { Cursor } from "@/components/motion/Cursor";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,7 +17,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <SmoothScroll>
+          <PageTransition>
+            {children}
+            <Cursor />
+          </PageTransition>
+        </SmoothScroll>
+      </body>
     </html>
   );
 }

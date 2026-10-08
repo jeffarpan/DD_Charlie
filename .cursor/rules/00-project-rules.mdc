@@ -1,0 +1,37 @@
+---
+description: DD Brand OS — core rules. ALWAYS apply. Read before writing any code.
+alwaysApply: true
+---
+
+# DD Brand OS — Rules for Cursor (anti-hallucination)
+
+You are building **DD Brand OS**: the Deer Designer brand guidelines as an animated, responsive website.
+Client: Zoe (Creative Director, Pod Charlie). Dev: Arpan. Deploy: Vercel. Repo: https://github.com/jeffarpan/DD_Charlie
+
+## Source of truth (read in this order before every task)
+1. `docs/PROJECT_BRIEF.md` — what/why/deadline
+2. `docs/SITEMAP.md` — pages + routes (do NOT invent pages)
+2b. `docs/PAGE_AUDIT.md` — FULL page-by-page breakdown + reusable patterns + screenshots in docs/reference (READ THIS FIRST for any page)
+3. `docs/DESIGN_TOKENS.md` — colors, fonts, spacing (do NOT invent values)
+4. `docs/FIGMA_NODES.md` — Figma node IDs per page/section
+   + `docs/FIGMA_DEV_MODE_MCP.md` — HOW to pull designs (Figma Desktop Dev Mode MCP only)
+5. `docs/ANIMATION_SPEC.md` — every animation, timing, easing
+6. `docs/TECH_STACK.md` — allowed libraries + folder structure
+7. `docs/PROGRESS.md` — what's done / next. UPDATE it after every task.
+
+## Hard rules
+- **Never invent content.** Copy text exactly from Figma (use the **Figma Desktop (Dev Mode) MCP** `get_design_context` on the selected frame / node ID from FIGMA_NODES.md — NOT the remote Figma MCP). If text is missing → write `{/* TODO: copy from Figma node X */}` and list it in PROGRESS.md "Open questions". No lorem ipsum in final pages.
+- **Never invent colors/fonts/spacing.** Only use tokens from `DESIGN_TOKENS.md` / `tailwind.config` / `globals.css`. No raw hex in components.
+- **Never add a library** not listed in TECH_STACK.md without asking Arpan.
+- **Only build frames marked FINAL** (green square in Figma). Others → build placeholder layout + mark `status: draft` in PROGRESS.md.
+- **Don't guess a Figma value.** If unsure, call the Figma Desktop MCP for that node (one section at a time). If it's not running, STOP and ask Arpan to open Figma desktop in Dev Mode.
+- Images: export from Figma into `public/images/<page>/…` with kebab-case names. Use `next/image`.
+- Keep components small (< 200 lines). One section = one component in `components/sections/<page>/`.
+- TypeScript strict. No `any`.
+- Every animation must respect `prefers-reduced-motion` (see ANIMATION_SPEC.md §Accessibility).
+- Mobile-first. Test 375 / 768 / 1024 / 1440 widths before calling a task done.
+- After each task: run `npm run build` + `npm run lint`. Fix errors before moving on.
+- Commit small: `feat(colors): primary palette section` style messages.
+
+## When stuck
+Stop and write the question in PROGRESS.md → "Open questions". Don't fabricate.

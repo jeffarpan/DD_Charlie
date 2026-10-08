@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* Tokens — source: docs/DESIGN_TOKENS.md (Figma variables). Do not add values that aren't in Figma. */
+@theme {
+  --color-*: initial;
+  --color-green: #50a3a4;
+  --color-orange: #f95335;
+  --color-purple: #a288a6;
+  --color-yellow: #f3b61f;
+  --color-ink: #191516;
+  --color-white: #ffffff;
+  --color-light-gray: #e3e9ea;
+  --color-light-1: #eef6f6;
+  --color-light-2: #eae5ff;
+  --color-light-3: #feeeeb;
+  --color-light-4: #fbe8ba;
+  --color-page: #f4f7f5;
+  /* Figma variable `text/muted` (Who We Are cards) */
+  --color-muted: #6b7280;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-serif: var(--font-dm-serif), Georgia, serif;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-script: var(--font-mr-dafoe), cursive;
+
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-lg: 24px;
+  --spacing-3xl: 24px;
+  --spacing-xl6: 72px;
+  --spacing-gutter: clamp(16px, 6vw, 88px);
+  --spacing-sidebar: 436px;
+
+  --radius-btn: 12px;
+  --radius-card: 15px;
+  --radius-media: 10px;
+  --radius-tile: 24px;
+  --radius-popup: 16px;
+
+  --text-label: 16px;
+  --text-label--line-height: 22px;
+  --text-label--letter-spacing: -0.18px;
+  --text-h5: 24px;
+  --text-h5--line-height: 30px;
+  --text-h5--letter-spacing: -0.15px;
+  --text-h6: 20px;
+  --text-h6--line-height: 24px;
+  --text-body: 18px;
+  --text-body-2: 16px;
+  --text-body-2--line-height: 24px;
+  --text-body-3: 14px;
+  --text-body-3--line-height: 20px;
+
+  --container-content: 1264px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-green);
+    color: var(--color-white);
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* SplitText line masks */
+.split-mask {
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Hide elements that GSAP will reveal, until JS boots (avoids flash). Reduced motion shows everything. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.2s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}

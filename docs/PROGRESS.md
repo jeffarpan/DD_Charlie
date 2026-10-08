@@ -17,6 +17,10 @@ Status: ⬜ todo · 🟨 in progress · ✅ done · 🟪 draft (design not final
 - `ada0cdd` feat(shell): inner page shell — sidebar navbar, sliding sub-nav, section colour transitions, mask-reveal hero, toast
 - `e1127b6` feat(colors): Brand Colors page — swatch fly-in, tilt, copy HEX toast, scramble numbers, color rules
 - `21a244b` feat(typography): Typography page — specimen cards, Aa scale-in, alphabet stagger, magnetic Download Font, The Rule image reveal
+- `16d344c` docs(progress): typography log
+- `053c0d4` feat(what-were-about): Who We Are / Why / Mission & Vision / Creative DNA, image clip reveals, staggered cards, pod card
+- `ed28713` feat(who-we-are): hero intro + What We Stand For (5 icon cards, badge pop)
+- `104b408` feat(how-we-sound): tone sliders (elastic knobs), words use/avoid cards, chat mockup sequence, carousels; sub-nav visible on dark under reduced motion
 
 ## Global
 - ✅ Navbar `40000595:306` (+ hide on scroll down / show on up, blur backdrop) — `components/layout/Navbar.tsx`
@@ -42,9 +46,9 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 - D deck slides left while the headline travels in and rests on "…ways to use it." (velocity skew).
 - E desktop: headline settles to the top, subtitle fades, principles rise (stagger, 40px). <1024: `WaysFlow` reveals them in flow after the pin.
 - Reduced motion: `HomeStatic` (no pin, content in flow). Hover: card lift, image scale 1.05, magnetic CTAs.
-| What We're About | 40000535:588 | ✅ | ⬜ |
-| Who We Are | 40000535:724 | ✅ | ⬜ |
-| How We Sound | 40000535:2003 | ✅ | ⬜ |
+| What We're About | 40000535:588 | ✅ | ✅ `/what-were-about` |
+| Who We Are | 40000535:724 | ✅ | ✅ `/what-were-about/who-we-are` |
+| How We Sound | 40000535:2003 | ✅ | ✅ `/how-we-sound` (slides 2–5 missing in Figma) |
 | How We Look | 40000535:2357 | ✅ | ⬜ |
 | Our Logo | 40000535:2521 | ✅ | ⬜ |
 | Brand Colors | 40000535:885 | ✅ | ✅ `/how-we-look/colors` |
@@ -74,3 +78,9 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 - Colors: Neutrals subtitle repeats the Secondary one ("For variety, accents, and a little more personality.") in Figma — copied as-is, likely placeholder; Zoe to confirm.
 - Copy-HEX toast text "Copied #XXXXXX" comes from ANIMATION_SPEC §6 (not in Figma).
 - Font-size toggle component (`120:360`) exists — confirm if needed in navbar.
+- Who We Are: "Proactivity" icon in Figma is the search icon recoloured brown `#82615B` — reused as `search-brown.svg`; confirm or send the intended icon.
+- How We Sound: carousel pagination (1–5) exists in Writing Style, Messaging Principles, Key Brand Messages and Example Copy, but only slide 1 is designed — dots 2–5 are disabled ("coming soon") until content arrives.
+- How We Sound: Key Brand Messages and Example Copy cards are Figma placeholder ("This is just a placeholder.") — kept verbatim; need real copy.
+- How We Sound: Writing Style laptop image exports at only 900px wide — request a 2× export of node `40000535:2071`.
+- How We Sound: word-list rows bumped from Figma 11.65px to 14px (`text-body-3`) for readability.
+- Tokens added from Figma values: `cream #fef8e9`, `neutral-100/200`, `green-dark #2f7f80`, `orange-dark #b8341a`, `dot #e1e8e9`, `dot-stroke #a9aeaf`, chat mockup `mock-*` colours.

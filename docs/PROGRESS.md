@@ -26,6 +26,7 @@ Status: ⬜ todo · 🟨 in progress · ✅ done · 🟪 draft (design not final
 - `8d872cd` feat(logo): Our Logo page — deer & pencil card (scale + deer wipe), wordmark/icon clear-space diagrams, colour tiles, minimum size, placement mockups, do's & don'ts tiles
 - `edf9227` feat(visual-style): photography collage (clip reveals), iconography row (icon pop), brush blobs / line art / accents panels
 - `9f09a69` feat(brand-applications): tabbed bento — Website, Social Media (live HTML story/post/profile mockups), Presentations & Pitch Decks, Print Media; ARIA tabs (arrows/Home/End), each tab has its SITEMAP URL (replaceState, no reload)
+- `fd9cf22` feat(good-stuff): The Good Stuff (draft) — live search + Category filter over 8 asset cards (hidden-not-unmounted so reveals stay intact), Format/Use disabled, Download All aria-disabled
 
 ## Global
 - ✅ Navbar `40000595:306` (+ hide on scroll down / show on up, blur backdrop) — `components/layout/Navbar.tsx`

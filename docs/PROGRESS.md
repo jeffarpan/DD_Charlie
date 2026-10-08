@@ -24,6 +24,7 @@ Status: ⬜ todo · 🟨 in progress · ✅ done · 🟪 draft (design not final
 - `a8a516c` docs(progress)
 - `c69a84f` feat(how-we-look): hero collage + 5 teaser sections (logo, colour bento w/ animated palette WebP, type cards, icon/brush panel, phone) — clip reveals, staggered blocks, icon pops, type samples slide in
 - `8d872cd` feat(logo): Our Logo page — deer & pencil card (scale + deer wipe), wordmark/icon clear-space diagrams, colour tiles, minimum size, placement mockups, do's & don'ts tiles
+- `edf9227` feat(visual-style): photography collage (clip reveals), iconography row (icon pop), brush blobs / line art / accents panels
 
 ## Global
 - ✅ Navbar `40000595:306` (+ hide on scroll down / show on up, blur backdrop) — `components/layout/Navbar.tsx`
@@ -56,7 +57,7 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 | Our Logo | 40000535:2521 | ✅ | ✅ `/how-we-look/logo` |
 | Brand Colors | 40000535:885 | ✅ | ✅ `/how-we-look/colors` |
 | Typography | 40000535:1022 | ✅ | ✅ `/how-we-look/typography` (Aa scale-in, alphabet stagger + hover grow, magnetic outline "Download Font", image clip reveal + hover zoom) |
-| Visual Style | 40000535:2940 | ✅ | ⬜ |
+| Visual Style | 40000535:2940 | ✅ | ✅ `/how-we-look/visual-style` |
 | Brand Applications | 40000535:811 | ✅ | ⬜ |
 | Social Media / Pitch Decks / Print Media | 40000575:727 / :777 / :877 | 🟪 not marked | ⬜ |
 | The Good Stuff | 40000551:286 | 🟪 not marked | ⬜ |
@@ -95,3 +96,5 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 - Our Logo: typos kept verbatim — "deedesigner logo", "professionalisen", "Dont’s".
 - Our Logo: logo artwork rendered from SVG masks in token green instead of the Figma PNGs (`#45b5a0`); "Do not rotate" example rebuilt from the icon + wordmark SVGs (Figma lost the rotation).
 - Token added: `guide #d9d9d9` (clear-space corner squares).
+- Visual Style: all three section leads are Figma placeholder ("This is just placeholder text…") — kept verbatim; need real copy for Photography, Iconography, Graphic Elements.
+- Visual Style: photos exported from Figma PNGs (1–2.4MB each) and saved as JPG at 2× slot size (50–115KB).

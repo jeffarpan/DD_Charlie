@@ -21,6 +21,8 @@ Status: ⬜ todo · 🟨 in progress · ✅ done · 🟪 draft (design not final
 - `053c0d4` feat(what-were-about): Who We Are / Why / Mission & Vision / Creative DNA, image clip reveals, staggered cards, pod card
 - `ed28713` feat(who-we-are): hero intro + What We Stand For (5 icon cards, badge pop)
 - `104b408` feat(how-we-sound): tone sliders (elastic knobs), words use/avoid cards, chat mockup sequence, carousels; sub-nav visible on dark under reduced motion
+- `a8a516c` docs(progress)
+- `c69a84f` feat(how-we-look): hero collage + 5 teaser sections (logo, colour bento w/ animated palette WebP, type cards, icon/brush panel, phone) — clip reveals, staggered blocks, icon pops, type samples slide in
 
 ## Global
 - ✅ Navbar `40000595:306` (+ hide on scroll down / show on up, blur backdrop) — `components/layout/Navbar.tsx`
@@ -49,7 +51,7 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 | What We're About | 40000535:588 | ✅ | ✅ `/what-were-about` |
 | Who We Are | 40000535:724 | ✅ | ✅ `/what-were-about/who-we-are` |
 | How We Sound | 40000535:2003 | ✅ | ✅ `/how-we-sound` (slides 2–5 missing in Figma) |
-| How We Look | 40000535:2357 | ✅ | ⬜ |
+| How We Look | 40000535:2357 | ✅ | ✅ `/how-we-look` |
 | Our Logo | 40000535:2521 | ✅ | ⬜ |
 | Brand Colors | 40000535:885 | ✅ | ✅ `/how-we-look/colors` |
 | Typography | 40000535:1022 | ✅ | ✅ `/how-we-look/typography` (Aa scale-in, alphabet stagger + hover grow, magnetic outline "Download Font", image clip reveal + hover zoom) |
@@ -84,3 +86,6 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 - How We Sound: Writing Style laptop image exports at only 900px wide — request a 2× export of node `40000535:2071`.
 - How We Sound: word-list rows bumped from Figma 11.65px to 14px (`text-body-3`) for readability.
 - Tokens added from Figma values: `cream #fef8e9`, `neutral-100/200`, `green-dark #2f7f80`, `orange-dark #b8341a`, `dot #e1e8e9`, `dot-stroke #a9aeaf`, chat mockup `mock-*` colours.
+- How We Look: Typography teaser CTA reads "Logo Guidelines" in Figma (kept verbatim, links to `/how-we-look/typography`) — should it say "Typography"?
+- How We Look: palette UI tile is a 2.8MB GIF in Figma — converted to animated WebP (0.9MB) + static last frame for reduced motion. An MP4 export would be lighter still.
+- Tokens added: `black #000` (logo construction card), `light-stroke #e3eeee` (brush panel border).

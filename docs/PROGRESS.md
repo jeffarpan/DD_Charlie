@@ -7,8 +7,10 @@ Status: ⬜ todo · 🟨 in progress · ✅ done · 🟪 draft (design not final
 - ✅ Tokens in globals.css `@theme`, fonts loaded via next/font (DM Serif Display, Outfit, Mr Dafoe)
 - ✅ `lib/gsap.ts` (ScrollTrigger + SplitText registered once), `lib/motion.ts` (ease/dur/stagger tokens)
 - ✅ Media moved: `public/video/logo-reveal.mp4`, `public/audio/home.mp3`. `media/originals/` git-ignored.
-- ✅ git init + remote `origin` → https://github.com/jeffarpan/DD_Charlie.git (not pushed yet)
-- ⬜ Connected to Vercel, link sent to Zoe
+- ✅ git init + remote `origin` → https://github.com/jeffarpan/DD_Charlie.git — pushed, `main` tracks `origin/main`
+- ✅ Zoe reference video committed (`docs/reference/zoe-animation-reference.mp4`)
+- ⬜ Connected to Vercel, link sent to Zoe — repo is Vercel-ready with zero config (Next.js preset auto-detected, `npm run build`, no env vars, `next.config.ts` empty)
+- ⬜ Swap logo PNG → SVG (navbar, menu, hero lockup) — blocked: `public/svg/` is empty (see Open questions)
 
 ## Global
 - ✅ Navbar `40000595:306` (+ hide on scroll down / show on up, blur backdrop) — `components/layout/Navbar.tsx`
@@ -50,7 +52,7 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 - Downloadable files (font package, logos) for The Good Stuff — not received yet.
 - Search icon in navbar — what does it search? (assume: page/section quick search)
 - Menu component sub-links (copy file `108:205`) follow the OLD sitemap — confirm with Zoe which sub-links to show. **Current build:** child pages from SITEMAP.md (What We're About → Who We Are; How We Look → Logo/Colors/Typography/Visual Style/Brand Applications; How We Sound & The Good Stuff → none).
-- Logo is only available as a 359×71 PNG in Figma (`Deer-Designer---Horizontal…` image fill) — looks soft at 2×/hero size. Need the **SVG logo** (green + white).
+- Logo is only available as a 359×71 PNG in Figma (`Deer-Designer---Horizontal…` image fill) — looks soft at 2×/hero size. Need the **SVG logo** (green + white). Expected at `public/svg/logo-wordmark.svg` + `public/svg/logo-icon.svg` — folder is empty. A candidate exists at `~/Downloads/logo-green-transparent-1.svg` (viewBox 358.66×70.83, fill `#5bbba1` ≠ green token `#50a3a4`) — confirm before use. No antler-only SVG found.
 - Mobile/tablet homepage has no Figma design — card stack layout (column, smaller padding/badges, 15px body) is our responsive call; Zoe to confirm.
 - MacPopup bg in Figma is `#211C1D` (not a token) → built with Ink `#191516`. OK, or add a token?
 - Who We Are card body uses Figma variable `text/muted #6B7280` — added as `--color-muted` (wasn't in DESIGN_TOKENS.md).

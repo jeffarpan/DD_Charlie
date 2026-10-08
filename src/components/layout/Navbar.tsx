@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { navbar, routes } from "@/content/site";
@@ -15,10 +16,53 @@ type NavbarProps = {
   onMenuToggle: (origin: { x: number; y: number }) => void;
 };
 
-/** Figma Navbar 40000595:306 — logo + hamburger left, audio + search right. Hides on scroll down. */
-export function Navbar({ menuOpen, onMenuToggle }: NavbarProps) {
+function LogoAndBurger({ menuOpen, onMenuToggle }: NavbarProps) {
+  return (
+    <div className="flex items-center gap-4 lg:gap-[29px]">
+      <TransitionLink href={routes.home} aria-label={navbar.logoAlt} className="block">
+        <SvgMask {...LOGO_WORDMARK} className="h-[30px] text-green lg:h-10" />
+      </TransitionLink>
+      <button
+        type="button"
+        aria-label={navbar.menuLabel}
+        aria-expanded={menuOpen}
+        aria-controls="site-menu"
+        onClick={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          onMenuToggle({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+        }}
+        className="group/burger flex w-7 flex-col gap-[5px] py-1"
+      >
+        {[0, 1, 2].map((i) => (
+          <span
+            key={i}
+            className={clsx(
+              "h-1 rounded-[2px] bg-green transition-[width] duration-300 ease-out-expo",
+              i === 1 ? "w-full group-hover/burger:w-1/2" : "w-full",
+            )}
+          />
+        ))}
+      </button>
+    </div>
+  );
+}
+
+function SearchButton() {
+  return (
+    <button type="button" aria-label={navbar.searchLabel} className="size-11 shrink-0 sm:size-[52px]">
+      <Image src="/images/icons/search.svg" alt="" width={52} height={52} />
+    </button>
+  );
+}
+
+/**
+ * Figma Navbar 40000595:306 — logo + hamburger left, audio + search right. Hides on scroll down.
+ * Inner pages ≥1024 (Figma 40000535:903): logo + hamburger sit fixed in the sidebar, search scrolls away top-right.
+ */
+export function Navbar(props: NavbarProps) {
   const bar = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
+  const inner = usePathname() !== routes.home;
 
   useGSAP(() => {
     const el = bar.current;
@@ -42,49 +86,34 @@ export function Navbar({ menuOpen, onMenuToggle }: NavbarProps) {
 
   return (
     <>
-      <div aria-hidden className="h-[var(--nav-h)]" />
+      <div aria-hidden className={clsx("h-[var(--nav-h)]", inner && "lg:hidden")} />
       <header
         ref={bar}
         className={clsx(
           "fixed inset-x-0 top-0 z-50 flex h-[var(--nav-h)] items-center justify-between border-b border-ink/40 px-gutter transition-colors duration-300",
           scrolled ? "bg-white/85 backdrop-blur-md" : "bg-white",
+          inner && "lg:hidden",
         )}
       >
-        <div className="flex items-center gap-4 lg:gap-[29px]">
-          <TransitionLink href={routes.home} aria-label={navbar.logoAlt} className="block">
-            <SvgMask {...LOGO_WORDMARK} className="h-[30px] text-green lg:h-10" />
-          </TransitionLink>
-          <button
-            type="button"
-            aria-label={navbar.menuLabel}
-            aria-expanded={menuOpen}
-            aria-controls="site-menu"
-            onClick={(e) => {
-              const r = e.currentTarget.getBoundingClientRect();
-              onMenuToggle({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
-            }}
-            className="group/burger flex w-7 flex-col gap-[5px] py-1"
-          >
-            {[0, 1, 2].map((i) => (
-              <span
-                key={i}
-                className={clsx(
-                  "h-1 rounded-[2px] bg-green transition-[width] duration-300 ease-out-expo",
-                  i === 1 ? "w-full group-hover/burger:w-1/2" : "w-full",
-                )}
-              />
-            ))}
-          </button>
-        </div>
+        <LogoAndBurger {...props} />
         <div className="flex items-center gap-2 sm:gap-[14px]">
           <Magnetic>
             <AudioToggle className="max-sm:h-11 max-sm:w-11" />
           </Magnetic>
-          <button type="button" aria-label={navbar.searchLabel} className="size-11 shrink-0 sm:size-[52px]">
-            <Image src="/images/icons/search.svg" alt="" width={52} height={52} />
-          </button>
+          <SearchButton />
         </div>
       </header>
+
+      {inner && (
+        <>
+          <div className="fixed top-[56px] left-gutter z-50 hidden lg:block">
+            <LogoAndBurger {...props} />
+          </div>
+          <div className="absolute top-[50px] right-gutter z-40 hidden lg:block">
+            <SearchButton />
+          </div>
+        </>
+      )}
     </>
   );
 }

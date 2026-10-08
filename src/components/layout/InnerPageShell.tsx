@@ -1,6 +1,9 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useRef, type ReactNode } from "react";
 import clsx from "clsx";
-import { SubNav, type SubNavSection } from "./SubNav";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { SubNavChips, SubNavSidebar, type SectionTheme, type SubNavSection } from "./SubNav";
 
 type InnerPageShellProps = {
   hero: ReactNode;
@@ -8,37 +11,81 @@ type InnerPageShellProps = {
   children: ReactNode;
 };
 
+const THEME_VARS: Record<SectionTheme, [bg: string, fg: string]> = {
+  light: ["--color-white", "--color-ink"],
+  dark: ["--color-ink", "--color-white"],
+  tint: ["--color-light-1", "--color-ink"],
+};
+
 /**
- * Inner page layout (Figma Colors 40000535:885): 436px sidebar with sticky sub-nav + content column,
- * 1px divider at x=436. Section backgrounds run full-bleed under the sidebar, so sections pad
- * themselves with `lg:pl-sidebar` (use <ShellSection>).
+ * Inner page layout (Figma Colors 40000535:885): 440px sidebar with sticky sub-nav + content column and a 1px
+ * divider. Sections run full-bleed under the sidebar (use <ShellSection>). With motion on, the page colour is
+ * interpolated between section themes as each one scrolls in (ANIMATION_SPEC §6).
  */
 export function InnerPageShell({ hero, sections, children }: InnerPageShellProps) {
+  const root = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const el = root.current;
+      if (!el) return;
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const css = getComputedStyle(document.documentElement);
+        const colors = (t: SectionTheme) => {
+          const [bg, fg] = THEME_VARS[t];
+          return { backgroundColor: css.getPropertyValue(bg).trim(), color: css.getPropertyValue(fg).trim() };
+        };
+        el.classList.add("shell-live");
+        gsap.set(el, colors("light"));
+
+        let prev: SectionTheme = "light";
+        gsap.utils.toArray<HTMLElement>("[data-theme]", el).forEach((sec) => {
+          const cur = (sec.dataset.theme ?? "light") as SectionTheme;
+          if (cur !== prev) {
+            gsap.fromTo(el, colors(prev), {
+              ...colors(cur),
+              ease: "none",
+              immediateRender: false,
+              scrollTrigger: { trigger: sec, start: "top 65%", end: "top 20%", scrub: true },
+            });
+          }
+          prev = cur;
+        });
+        return () => el.classList.remove("shell-live");
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+
   return (
-    <div className="relative">
-      <span aria-hidden className="absolute inset-y-0 left-sidebar z-20 hidden w-px bg-ink/40 lg:block" />
+    <div ref={root} className="relative">
+      <span aria-hidden className="absolute inset-y-0 left-sidebar z-20 hidden w-px bg-current/40 lg:block" />
+      <SubNavSidebar sections={sections} />
       <div className="lg:pl-sidebar">{hero}</div>
-      <div className="relative">
-        <SubNav sections={sections} />
-        {children}
-      </div>
+      <SubNavChips sections={sections} />
+      {children}
     </div>
   );
 }
 
-const themeBg = { light: "bg-white", dark: "bg-ink text-white", tint: "bg-light-1" } as const;
+const themeBg: Record<SectionTheme, string> = { light: "bg-white text-ink", dark: "bg-ink text-white", tint: "bg-light-1 text-ink" };
 
 type ShellSectionProps = {
   id: string;
-  theme?: keyof typeof themeBg;
+  theme?: SectionTheme;
   className?: string;
   children: ReactNode;
 };
 
+/** Figma section frame: content column starts 48px right of the divider, 867 wide, 120px vertical padding. */
 export function ShellSection({ id, theme = "light", className, children }: ShellSectionProps) {
   return (
-    <section id={id} className={clsx(themeBg[theme], "scroll-mt-16 lg:pl-sidebar")}>
-      <div className={className ?? "px-gutter py-[88px] lg:pr-gutter lg:pl-[49px]"}>{children}</div>
+    <section id={id} data-theme={theme} className={clsx(themeBg[theme], "scroll-mt-16 overflow-x-clip lg:pl-sidebar")}>
+      <div className={clsx("px-gutter py-xl6 lg:py-[120px] lg:pr-gutter lg:pl-[48px]", className)}>
+        <div className="max-w-[867px]">{children}</div>
+      </div>
     </section>
   );
 }

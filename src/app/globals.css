@@ -17,6 +17,8 @@
   --color-page: #f4f7f5;
   /* Figma variable `text/muted` (Who We Are cards) */
   --color-muted: #6b7280;
+  /* Figma variable `stroke-fill/stroke-1` (Color Rules box border + dividers) */
+  --color-stroke-1: #8ac1c2;
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -30,13 +32,16 @@
   --spacing-3xl: 24px;
   --spacing-xl6: 72px;
   --spacing-gutter: clamp(16px, 6vw, 88px);
-  --spacing-sidebar: 436px;
+  --spacing-sidebar: 440px;
 
   --radius-btn: 12px;
   --radius-card: 15px;
   --radius-media: 10px;
   --radius-tile: 24px;
   --radius-popup: 16px;
+  /* Figma Colors page: swatch cards 20, Color Rules box 32 */
+  --radius-swatch: 20px;
+  --radius-panel: 32px;
 
   --text-label: 16px;
   --text-label--line-height: 22px;
@@ -116,6 +121,12 @@ html.lenis body {
   html.js [data-reveal] {
     visibility: hidden;
   }
+}
+
+/* Inner pages: once InnerPageShell animates the page colour, sections inherit it instead of painting their own. */
+.shell-live [data-theme] {
+  background-color: transparent;
+  color: inherit;
 }
 
 @media (prefers-reduced-motion: reduce) {

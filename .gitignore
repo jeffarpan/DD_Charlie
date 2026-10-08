@@ -42,3 +42,6 @@ next-env.d.ts
 
 # design originals (never ship)
 /media/originals/
+
+# Figma MCP asset downloads (scratch)
+/media/figma-export/

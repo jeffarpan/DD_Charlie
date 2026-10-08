@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import clsx from "clsx";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { dur, ease } from "@/lib/motion";
 
@@ -14,13 +15,17 @@ type PageHeroProps = {
   intro?: string[];
   /** Replaces the right-aligned intro (e.g. Typography: popup + text). */
   children?: ReactNode;
+  /** Desktop title size override for long single-word titles that must stay inside the right grid line. */
+  titleSize?: string;
 };
+
+const DEFAULT_TITLE_SIZE = "lg:text-[clamp(56px,calc((100vw-var(--spacing-sidebar))*0.16),160px)]";
 
 /**
  * Inner page hero (Figma Colors hero 40000535:888): grid lines at y245 / y647 from the divider to the edge,
  * right line at x1352; title DM Serif 160 at x488; intro right-aligned 57px below. Lines reveal through masks.
  */
-export function PageHero({ title, accent, accentIndent = "0em", intro, children }: PageHeroProps) {
+export function PageHero({ title, accent, accentIndent = "0em", intro, children, titleSize = DEFAULT_TITLE_SIZE }: PageHeroProps) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -44,7 +49,7 @@ export function PageHero({ title, accent, accentIndent = "0em", intro, children 
         <span aria-hidden className="hero-hline absolute inset-x-0 top-0 h-px origin-left bg-ink/40" />
         <span aria-hidden className="hero-hline absolute inset-x-0 bottom-0 h-px origin-left bg-ink/40" />
         <span aria-hidden className="hero-vline absolute inset-y-0 right-gutter hidden w-px origin-top bg-ink/40 lg:block" />
-        <h1 className="px-gutter font-serif text-[clamp(48px,15vw,96px)] leading-[0.84] lg:pl-[48px] lg:text-[clamp(56px,calc((100vw-var(--spacing-sidebar))*0.16),160px)]">
+        <h1 className={clsx("px-gutter font-serif text-[clamp(48px,15vw,96px)] leading-[0.84] lg:pl-[48px]", titleSize)}>
           <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
             <span className="hero-title-line block">{title}</span>
           </span>

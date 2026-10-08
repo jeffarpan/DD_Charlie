@@ -1,9 +1,10 @@
+import type { ReactNode } from "react";
 import clsx from "clsx";
 import { RevealText } from "@/components/motion/RevealText";
 
 type SectionTitleProps = {
   title: string;
-  lead?: string;
+  lead?: ReactNode;
   className?: string;
 };
 

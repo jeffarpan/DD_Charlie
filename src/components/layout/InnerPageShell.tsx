@@ -76,15 +76,17 @@ type ShellSectionProps = {
   id: string;
   theme?: SectionTheme;
   className?: string;
+  /** Wide card layout (Typography specimens): column starts 37px right of the divider, 879 wide. */
+  wide?: boolean;
   children: ReactNode;
 };
 
 /** Figma section frame: content column starts 48px right of the divider, 867 wide, 120px vertical padding. */
-export function ShellSection({ id, theme = "light", className, children }: ShellSectionProps) {
+export function ShellSection({ id, theme = "light", className, wide, children }: ShellSectionProps) {
   return (
     <section id={id} data-theme={theme} className={clsx(themeBg[theme], "scroll-mt-16 overflow-x-clip lg:pl-sidebar")}>
-      <div className={clsx("px-gutter py-xl6 lg:py-[120px] lg:pr-gutter lg:pl-[48px]", className)}>
-        <div className="max-w-[867px]">{children}</div>
+      <div className={clsx("px-gutter py-xl6 lg:py-[120px] lg:pr-gutter", wide ? "lg:pl-[37px]" : "lg:pl-[48px]", className)}>
+        <div className={wide ? "max-w-[879px]" : "max-w-[867px]"}>{children}</div>
       </div>
     </section>
   );

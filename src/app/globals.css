@@ -19,6 +19,9 @@
   --color-muted: #6b7280;
   /* Figma variable `stroke-fill/stroke-1` (Color Rules box border + dividers) */
   --color-stroke-1: #8ac1c2;
+  /* Figma variables `color/grey/12` + `color/orange/7` (Typography: Primary specimen card gradient) */
+  --color-grey-12: #221d1e;
+  --color-orange-7: #15110f;
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -42,6 +45,8 @@
   /* Figma Colors page: swatch cards 20, Color Rules box 32 */
   --radius-swatch: 20px;
   --radius-panel: 32px;
+  /* Figma Typography specimen cards */
+  --radius-specimen: 30px;
 
   --text-label: 16px;
   --text-label--line-height: 22px;

@@ -18,6 +18,7 @@ Client: Zoe (Creative Director, Pod Charlie). Dev: Arpan. Deploy: Vercel. Repo: 
 5a. `docs/ANIMATION_REFERENCE_ZOE.md` — Zoe's homepage motion reference (WINS over ANIMATION_SPEC on conflicts)
 5. `docs/ANIMATION_SPEC.md` — every animation, timing, easing
 6. `docs/TECH_STACK.md` — allowed libraries + folder structure
+6b. `docs/DEFINITION_OF_DONE.md` — stop criteria checklist
 7. `docs/PROGRESS.md` — what's done / next. UPDATE it after every task.
 
 ## Hard rules

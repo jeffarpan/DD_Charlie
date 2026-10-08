@@ -8,6 +8,7 @@ import { navbar, routes } from "@/content/site";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { AudioToggle } from "@/components/ui/AudioToggle";
+import { LOGO_WORDMARK, SvgMask } from "@/components/ui/SvgMask";
 
 type NavbarProps = {
   menuOpen: boolean;
@@ -51,14 +52,7 @@ export function Navbar({ menuOpen, onMenuToggle }: NavbarProps) {
       >
         <div className="flex items-center gap-4 lg:gap-[29px]">
           <TransitionLink href={routes.home} aria-label={navbar.logoAlt} className="block">
-            <Image
-              src="/images/brand/logo-green.png"
-              alt={navbar.logoAlt}
-              width={202}
-              height={40}
-              priority
-              className="h-[30px] w-auto lg:h-10"
-            />
+            <SvgMask {...LOGO_WORDMARK} className="h-[30px] text-green lg:h-10" />
           </TransitionLink>
           <button
             type="button"

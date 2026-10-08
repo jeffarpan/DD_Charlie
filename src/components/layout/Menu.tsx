@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import clsx from "clsx";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { ease, prefersReducedMotion } from "@/lib/motion";
 import { menu, navbar, routes } from "@/content/site";
 import { TransitionLink } from "@/components/motion/TransitionLink";
+import { LOGO_WORDMARK, SvgMask } from "@/components/ui/SvgMask";
 
 type MenuProps = {
   open: boolean;
@@ -86,7 +86,7 @@ export function Menu({ open, origin, onClose }: MenuProps) {
 
       <div className="flex h-[var(--nav-h)] items-center gap-[24px] px-gutter">
         <TransitionLink href={routes.home} onClick={onClose} aria-label={navbar.logoAlt}>
-          <Image src="/images/brand/logo-white.png" alt={navbar.logoAlt} width={202} height={40} className="h-[30px] w-auto lg:h-10" />
+          <SvgMask {...LOGO_WORDMARK} className="h-[30px] text-white lg:h-10" />
         </TransitionLink>
         <button
           ref={closeBtn}

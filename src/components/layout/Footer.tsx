@@ -48,8 +48,8 @@ export function Footer() {
         aria-hidden
         className="footer-antler absolute top-[-14.83vw] left-[-32.78vw] -z-10 aspect-[1512/1346] w-[105vw] max-lg:top-[-30vw] max-lg:left-[-70vw] max-lg:w-[170vw]"
         style={{
-          WebkitMaskImage: "url(/images/footer/antler.svg)",
-          maskImage: "url(/images/footer/antler.svg)",
+          WebkitMaskImage: "url(/svg/footer-antler.svg)",
+          maskImage: "url(/svg/footer-antler.svg)",
           WebkitMaskSize: "100% 100%",
           maskSize: "100% 100%",
           background: "conic-gradient(from 200deg at 45% 60%, var(--color-white) var(--draw, 360deg), transparent 0)",

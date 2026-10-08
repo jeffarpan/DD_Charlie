@@ -15,6 +15,7 @@ Client: Zoe (Creative Director, Pod Charlie). Dev: Arpan. Deploy: Vercel. Repo: 
 3. `docs/DESIGN_TOKENS.md` — colors, fonts, spacing (do NOT invent values)
 4. `docs/FIGMA_NODES.md` — Figma node IDs per page/section
    + `docs/FIGMA_DEV_MODE_MCP.md` — HOW to pull designs (Figma Desktop Dev Mode MCP only)
+5a. `docs/ANIMATION_REFERENCE_ZOE.md` — Zoe's homepage motion reference (WINS over ANIMATION_SPEC on conflicts)
 5. `docs/ANIMATION_SPEC.md` — every animation, timing, easing
 6. `docs/TECH_STACK.md` — allowed libraries + folder structure
 7. `docs/PROGRESS.md` — what's done / next. UPDATE it after every task.

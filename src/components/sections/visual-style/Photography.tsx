@@ -22,7 +22,7 @@ export function Photography() {
             <RevealImage {...p.teamGroup} sizes="(min-width:768px) 329px, 50vw" className="aspect-[329/220] md:aspect-auto" delay={0.1} />
           </div>
           <div className="overflow-hidden rounded-popup">
-            <RevealImage {...p.designerMonitor} sizes="(min-width:768px) 513px, 100vw" className="aspect-[513/446] md:aspect-auto md:h-full" delay={0.15} />
+            <RevealImage {...p.designerMonitor} sizes="(min-width:768px) 680px, 100vw" className="aspect-[513/446] md:aspect-auto md:h-full" delay={0.15} />
           </div>
         </div>
         <div className={`grid md:aspect-[867/494] md:grid-cols-[601fr_241fr] ${GAP}`}>
@@ -41,7 +41,7 @@ export function Photography() {
               className="aspect-[241/296] md:aspect-auto"
               delay={0.2}
             />
-            <RevealImage {...p.teamDesk} sizes="(min-width:768px) 241px, 50vw" className="aspect-[241/296] md:aspect-auto" delay={0.25} />
+            <RevealImage {...p.teamDesk} sizes="(min-width:768px) 262px, 80vw" className="aspect-[241/296] md:aspect-auto" delay={0.25} />
           </div>
         </div>
       </div>

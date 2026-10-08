@@ -53,16 +53,16 @@ export function TheRule() {
       />
       <div className="mt-[60px] flex flex-col gap-[25px] md:flex-row">
         <div className="flex flex-col gap-[25px] md:flex-[535]">
-          <RevealImage src={team.src} alt={team.alt} sizes="(min-width:1024px) 37vw, 100vw" className="aspect-[535/321]" />
+          <RevealImage src={team.src} alt={team.alt} sizes="(min-width:1440px) 570px, (min-width:1024px) 40vw, 100vw" className="aspect-[535/321]" />
           <RevealImage
             src={construction.src}
             alt={construction.alt}
-            sizes="(min-width:1024px) 37vw, 100vw"
+            sizes="(min-width:1440px) 570px, (min-width:1024px) 40vw, 100vw"
             className="aspect-[535/187]"
             delay={0.1}
           />
         </div>
-        <RevealImage src={team.src} alt={team.alt} sizes="(min-width:1024px) 22vw, 100vw" className="aspect-[307/533] md:flex-[307]" delay={0.2} />
+        <RevealImage src={team.src} alt={team.alt} sizes="(min-width:1024px) 860px, 240vw" className="aspect-[307/533] md:flex-[307]" delay={0.2} />
       </div>
     </ShellSection>
   );

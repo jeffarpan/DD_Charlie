@@ -24,7 +24,7 @@ export function LookHeroCollage() {
       <div className="grid gap-[25px] md:grid-cols-[491fr_339fr] md:items-end">
         <div className="flex flex-col gap-[34px]">
           <Copy lines={intro[0]} className="max-w-[428px] text-body" />
-          <RevealImage {...images.sign} sizes="(min-width:768px) 491px, 100vw" className="aspect-[491/343]" />
+          <RevealImage {...images.sign} sizes="(min-width:768px) 580px, 105vw" className="aspect-[491/343]" />
         </div>
         <RevealImage
           {...images.monitor}

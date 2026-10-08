@@ -25,15 +25,15 @@ export const appTabs: { id: AppTabId; label: string; icon: string; href: string 
 ];
 
 export const website = {
-  strip: { src: `${IMG}/web-site-strip.png`, alt: "Deer Designer homepage scrolled as a long screenshot" },
-  laptop: { src: `${IMG}/web-laptop-chair.jpg`, alt: "Deer Designer website on a laptop resting on a chair" },
-  desk: { src: `${IMG}/web-desk-monitor.jpg`, alt: "Deer Designer request dashboard on a desktop monitor" },
+  strip: { src: `${IMG}/web-site-strip.webp`, alt: "Deer Designer homepage scrolled as a long screenshot" },
+  laptop: { src: `${IMG}/web-laptop-chair.webp`, alt: "Deer Designer website on a laptop resting on a chair" },
+  desk: { src: `${IMG}/web-desk-monitor.webp`, alt: "Deer Designer request dashboard on a desktop monitor" },
 } as const;
 
 export const social = {
   storyPhoto: { src: `${IMG}/social-team-studio.jpg`, alt: "Deer Designer team in the studio" },
-  postPhoto: { src: "/images/visual-style/photo-laptop-request.jpg", alt: "Laptop showing the Deer Designer request form" },
-  gridPhoto: { src: "/images/visual-style/photo-team-laughing.jpg", alt: "Designers laughing over printed layouts" },
+  postPhoto: { src: "/images/visual-style/photo-laptop-request.webp", alt: "Laptop showing the Deer Designer request form" },
+  gridPhoto: { src: "/images/visual-style/photo-team-laughing.webp", alt: "Designers laughing over printed layouts" },
   handle: "deerdesigner",
   time: "2h",
   storyA: { title: ["No retainers.", "No surprises."], sub: "Just design that ships.", cta: "See how it works" },
@@ -58,22 +58,22 @@ export const social = {
 } as const;
 
 export const decks = {
-  laptop: { src: `${IMG}/deck-laptop.png`, alt: "Pitch deck slide on a laptop" },
+  laptop: { src: `${IMG}/deck-laptop.webp`, alt: "Pitch deck slide on a laptop" },
   texture: `${IMG}/deck-paper-texture.jpg`,
-  slide1: { designThat: `${IMG}/deck-design-that.svg`, feels: `${IMG}/deck-feels-like-us.svg`, ai: `${IMG}/deck-ai-speed.svg`, logo: `${IMG}/deck-logo.png` },
+  slide1: { designThat: `${IMG}/deck-design-that.svg`, feels: `${IMG}/deck-feels-like-us.svg`, ai: `${IMG}/deck-ai-speed.svg`, logo: `${IMG}/deck-logo.webp` },
   slide2: `${IMG}/deck-2.svg`,
   slide3: `${IMG}/deck-3.svg`,
-  tablet: { src: `${IMG}/deck-tablet.jpg`, alt: "Quote slide on a tablet: Let’s make something a little unexpected." },
+  tablet: { src: `${IMG}/deck-tablet.webp`, alt: "Quote slide on a tablet: Let’s make something a little unexpected." },
   sections: [
-    { src: `${IMG}/deck-results.png`, alt: "Results slide" },
-    { src: `${IMG}/deck-ai.png`, alt: "AI does the grunt work slide" },
-    { src: `${IMG}/deck-problem.png`, alt: "You’ve tried everything slide" },
+    { src: `${IMG}/deck-results.webp`, alt: "Results slide" },
+    { src: `${IMG}/deck-ai.webp`, alt: "AI does the grunt work slide" },
+    { src: `${IMG}/deck-problem.webp`, alt: "You’ve tried everything slide" },
   ],
 } as const;
 
 export const print = {
-  cards: { src: "/images/how-we-look/hero-cards.jpg", alt: "Stack of Deer Designer business cards" },
-  poster: { src: `${IMG}/print-poster.jpg`, alt: "Framed poster: Your Brand Deserves Better Design" },
-  sign: { src: `${IMG}/print-sign.jpg`, alt: "Deer Designer logo on a wall-mounted sign" },
-  book: { src: `${IMG}/print-book.jpg`, alt: "Brochure cover: Where Ideas Become Design" },
+  cards: { src: "/images/how-we-look/hero-cards.webp", alt: "Stack of Deer Designer business cards" },
+  poster: { src: `${IMG}/print-poster.webp`, alt: "Framed poster: Your Brand Deserves Better Design" },
+  sign: { src: `${IMG}/print-sign.webp`, alt: "Deer Designer logo on a wall-mounted sign" },
+  book: { src: `${IMG}/print-book.webp`, alt: "Brochure cover: Where Ideas Become Design" },
 } as const;

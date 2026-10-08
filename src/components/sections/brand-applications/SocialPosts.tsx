@@ -55,7 +55,7 @@ export function ProfileGrid() {
           <p className="absolute top-[141px] left-[14px] text-[10px] text-ink/70">{posts.quote.by}</p>
         </div>
         <div className={TILE} style={{ left: COL[1], top: ROW[0] }}>
-          <Image src={gridPhoto.src} alt="" fill sizes="170px" className="object-cover" />
+          <Image src={gridPhoto.src} alt="" fill sizes="230px" className="object-cover" />
         </div>
         <div className={`${TILE} bg-orange`} style={{ left: COL[2], top: ROW[0] }}>
           <p className="absolute top-[6px] left-[14px] font-serif text-[64px]">{posts.steps.big}</p>
@@ -77,7 +77,7 @@ export function ProfileGrid() {
           </p>
         </div>
         <div className={TILE} style={{ left: COL[2], top: ROW[1] }}>
-          <Image src={storyPhoto.src} alt="" fill sizes="170px" className="object-cover" />
+          <Image src={storyPhoto.src} alt="" fill sizes="230px" className="object-cover" />
         </div>
       </ScaleToFit>
     </div>

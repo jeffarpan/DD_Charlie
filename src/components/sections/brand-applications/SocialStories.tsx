@@ -32,7 +32,7 @@ export function StoryRetainers() {
   return (
     <Story tone="bg-green" label={`Instagram story: ${storyA.title.join(" ")} ${storyA.sub}`}>
       <div className="absolute top-[76px] left-[24px] h-[226px] w-[255px] overflow-hidden rounded-[18px]">
-        <Image src={storyPhoto.src} alt="" fill sizes="(min-width:768px) 255px, 80vw" className="object-cover" />
+        <Image src={storyPhoto.src} alt="" fill sizes="(min-width:768px) 304px, 82vw" className="object-cover" />
       </div>
       <p className="absolute top-[322px] left-[24px] w-[255px] font-serif text-[32px] leading-[36px]">
         {storyA.title[0]}

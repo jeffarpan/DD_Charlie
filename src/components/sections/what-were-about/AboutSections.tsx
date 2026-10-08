@@ -18,7 +18,7 @@ export function WhyWeDoIt() {
         <RevealImage
           src={whyWeDoIt.image.src}
           alt={whyWeDoIt.image.alt}
-          sizes="(min-width:768px) 445px, 100vw"
+          sizes="(min-width:768px) 446px, 120vw"
           crop={{ top: "-44.96%", left: "0%", width: "100%", height: "174.82%" }}
           className="flex h-[350px] shrink-0 flex-col justify-end rounded-tile p-8 pt-[84px] text-white md:h-full md:w-[445px]"
         >

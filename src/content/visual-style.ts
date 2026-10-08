@@ -30,14 +30,14 @@ export const photography = {
   title: "Photography & Image Style",
   lead: [PLACEHOLDER],
   photos: {
-    teamSofa: { src: `${IMG}/photo-team-sofa.jpg`, alt: "Designer showing work on a laptop to two colleagues on a sofa" },
+    teamSofa: { src: `${IMG}/photo-team-sofa.webp`, alt: "Designer showing work on a laptop to two colleagues on a sofa" },
     teamGroup: { src: `${IMG}/photo-team-group.jpg`, alt: "Creative team posing together in a colourful studio" },
-    designerMonitor: { src: `${IMG}/photo-designer-monitor.jpg`, alt: "Designer at a desk working on a poster on a large monitor" },
-    workshopWall: { src: `${IMG}/photo-workshop-wall.jpg`, alt: "Team mapping ideas on a whiteboard wall" },
-    teamLaughing: { src: `${IMG}/photo-team-laughing.jpg`, alt: "Designers laughing together over printed layouts" },
-    laptopRequest: { src: `${IMG}/photo-laptop-request.jpg`, alt: "Hands typing on a laptop showing the Deer Designer request form" },
-    videoCall: { src: `${IMG}/photo-video-call.jpg`, alt: "Video call with the team on a laptop" },
-    teamDesk: { src: `${IMG}/photo-team-desk.jpg`, alt: "Two designers collaborating at a desk" },
+    designerMonitor: { src: `${IMG}/photo-designer-monitor.webp`, alt: "Designer at a desk working on a poster on a large monitor" },
+    workshopWall: { src: `${IMG}/photo-workshop-wall.webp`, alt: "Team mapping ideas on a whiteboard wall" },
+    teamLaughing: { src: `${IMG}/photo-team-laughing.webp`, alt: "Designers laughing together over printed layouts" },
+    laptopRequest: { src: `${IMG}/photo-laptop-request.webp`, alt: "Hands typing on a laptop showing the Deer Designer request form" },
+    videoCall: { src: `${IMG}/photo-video-call.webp`, alt: "Video call with the team on a laptop" },
+    teamDesk: { src: `${IMG}/photo-team-desk.webp`, alt: "Two designers collaborating at a desk" },
   },
 } as const;
 

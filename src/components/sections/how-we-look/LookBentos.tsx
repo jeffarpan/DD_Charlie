@@ -48,7 +48,7 @@ export function LogoBento() {
       </div>
       <div className="relative aspect-[335/357] rounded-media bg-black">
         <div className="absolute top-[15.69%] left-[7.16%] h-[68.9%] w-[85.97%]">
-          <RevealImage {...icon} sizes="(min-width:768px) 288px, 85vw" className="size-full" delay={0.2} />
+          <RevealImage {...icon} sizes="(min-width:768px) 330px, 90vw" className="size-full" delay={0.2} />
         </div>
       </div>
     </div>
@@ -76,7 +76,7 @@ export function ColorsBento() {
           </div>
           <RevealImage
             {...table}
-            sizes="(min-width:1024px) 601px, 70vw"
+            sizes="(min-width:1024px) 640px, 115vw"
             crop={{ top: "-68.59%", left: "-0.1%", width: "100%", height: "171.94%" }}
             delay={0.1}
           />

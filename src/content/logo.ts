@@ -99,12 +99,12 @@ export const placement = {
   subtitle: "Recommended Placement",
   desktop: {
     label: "Desktop (Header Placement)",
-    src: `${IMG}/placement-desktop.jpg`,
+    src: `${IMG}/placement-desktop.webp`,
     alt: "Deer Designer website header in a desktop browser with the logo top-left",
   },
   mobile: {
     label: "Mobile (Header Placement)",
-    src: `${IMG}/placement-mobile.png`,
+    src: `${IMG}/placement-mobile.webp`,
     alt: "Deer Designer website on a phone with the logo top-left of the header",
   },
 } as const;
@@ -136,10 +136,10 @@ export const dosDonts = {
     ] satisfies { kind: DontKind; title: string; body: string }[],
   },
   images: {
-    cleanBg: `${IMG}/dos-clean-bg.jpg`,
-    busyBg: `${IMG}/donts-busy-bg.jpg`,
-    colors: `${IMG}/donts-colors.png`,
-    modified: `${IMG}/donts-modified.png`,
+    cleanBg: `${IMG}/dos-clean-bg.webp`,
+    busyBg: `${IMG}/donts-busy-bg.webp`,
+    colors: `${IMG}/donts-colors.webp`,
+    modified: `${IMG}/donts-modified.webp`,
     check: `${IMG}/do-check.svg`,
     dontHeading: `${IMG}/dont-heading.svg`,
     dontBadge: `${IMG}/dont-badge.svg`,

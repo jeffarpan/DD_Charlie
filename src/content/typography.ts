@@ -85,7 +85,7 @@ export const theRule = {
   lead: "Know what each font is here to do. Mix them with intention, not just because they look good together.",
   leadBold: "Clear where it needs to be. Playful where it can be.",
   images: {
-    team: { src: "/images/typography/rule-team.jpg", alt: "Deer Designer team working together around a studio table" },
-    construction: { src: "/images/typography/rule-logo-construction.jpg", alt: "Deer Designer logo construction grid in teal on black" },
+    team: { src: "/images/typography/rule-team.webp", alt: "Deer Designer team working together around a studio table" },
+    construction: { src: "/images/typography/rule-logo-construction.webp", alt: "Deer Designer logo construction grid in teal on black" },
   },
 } as const;

@@ -9,8 +9,8 @@ export const hero = {
   aside:
     "Whether you’re designing a campaign, writing a headline, building a presentation, or just wondering which logo to use, you’ll find what you need here.", // 40000595:323
   images: {
-    desk: { src: "/images/home/hero-desk.jpg", alt: "Sketchbook with deer logo sketches on a wooden desk" },
-    moodboard: { src: "/images/home/hero-moodboard.jpg", alt: "Moodboard wall of fabric swatches and colour studies" },
+    desk: { src: "/images/home/hero-desk.webp", alt: "Sketchbook with deer logo sketches on a wooden desk" },
+    moodboard: { src: "/images/home/hero-moodboard.webp", alt: "Moodboard wall of fabric swatches and colour studies" },
   },
 } as const;
 
@@ -36,7 +36,7 @@ export const cards: HomeCard[] = [
     tone: "light-gray",
     icon: { src: "/images/home/icon-circle-info.svg", alt: "" },
     image: {
-      src: "/images/home/card-what-were-about.png",
+      src: "/images/home/card-what-were-about.webp",
       alt: "Designers working together around a studio table",
       crop: { top: "-8.24%", left: "-18.59%", width: "181.58%", height: "108.24%" },
     },
@@ -49,7 +49,7 @@ export const cards: HomeCard[] = [
     cta: { label: "Explore How We Sound", href: routes.howWeSound },
     tone: "light-2",
     icon: { src: "/images/home/icon-person-voice.svg", alt: "" },
-    image: { src: "/images/home/card-how-we-sound.png", alt: "Team laughing over colour swatches and sketches" },
+    image: { src: "/images/home/card-how-we-sound.webp", alt: "Team laughing over colour swatches and sketches" },
   },
   {
     id: "how-we-look", // 40000595:458
@@ -60,7 +60,7 @@ export const cards: HomeCard[] = [
     tone: "light-4",
     icon: { src: "/images/home/icon-eye-speech.svg", alt: "" },
     image: {
-      src: "/images/home/card-how-we-look.png",
+      src: "/images/home/card-how-we-look.webp",
       alt: "The Deer Designer team posing together in the studio",
       crop: { top: "0%", left: "-34.06%", width: "179.19%", height: "100%" },
     },
@@ -74,7 +74,7 @@ export const cards: HomeCard[] = [
     cta: { label: "Get the Good Stuff", href: routes.theGoodStuff },
     tone: "light-3",
     icon: { src: "/images/home/icon-folder-files.svg", alt: "", inset: true },
-    image: { src: "/images/home/card-the-good-stuff.png", alt: "Designers at work in a busy creative studio" },
+    image: { src: "/images/home/card-the-good-stuff.webp", alt: "Designers at work in a busy creative studio" },
   },
 ];
 

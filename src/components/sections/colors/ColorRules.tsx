@@ -23,9 +23,13 @@ export function ColorRules() {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.utils.toArray<HTMLElement>(".rule-row", list.current).forEach((row) => {
           const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: "top 85%", once: true } });
-          tl.from(row.querySelector(".rule-badge"), { scale: 0, rotation: -180, duration: 0.8, ease: "back.out(1.8)" })
-            .from(row.querySelector(".rule-text"), { autoAlpha: 0, x: -16, duration: 0.7, ease: ease.soft }, 0.15)
-            .from(row.querySelector(".rule-line"), { scaleX: 0, duration: 1, ease: ease.out }, 0.25);
+          tl.from(row.querySelector(".rule-badge"), { scale: 0, rotation: -180, duration: 0.8, ease: "back.out(1.8)" }).from(
+            row.querySelector(".rule-text"),
+            { autoAlpha: 0, x: -16, duration: 0.7, ease: ease.soft },
+            0.15,
+          );
+          const line = row.querySelector(".rule-line");
+          if (line) tl.from(line, { scaleX: 0, duration: 1, ease: ease.out }, 0.25);
         });
       });
       return () => mm.revert();

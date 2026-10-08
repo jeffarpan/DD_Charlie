@@ -19,7 +19,7 @@ export function MacPopup({ title, body, cta, className }: MacPopupProps) {
       )}
     >
       <Image
-        src="/images/brand/antler-watermark-white.png"
+        src="/images/brand/antler-watermark-white.webp"
         alt=""
         width={502}
         height={300}

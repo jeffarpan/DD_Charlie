@@ -41,7 +41,7 @@ export function VisualBento() {
         </div>
       </StaggerReveal>
       <div className="overflow-hidden rounded-popup">
-        <RevealImage {...photo} sizes="(min-width:1280px) 421px, 100vw" className="aspect-[421/357] h-full rounded-none" delay={0.15} />
+        <RevealImage {...photo} sizes="(min-width:1280px) 640px, 115vw" className="aspect-[421/357] h-full rounded-none" delay={0.15} />
       </div>
     </div>
   );

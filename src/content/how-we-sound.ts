@@ -45,7 +45,7 @@ export const writingStyle = {
   leadBold: "Say it like a human. ",
   lead: "Keep things clear, conversational, and easy to understand. Shorter is usually better. Clever is great, but never at the expense of clarity.",
   image: {
-    src: "/images/how-we-sound/writing-style-laptop.png",
+    src: "/images/how-we-sound/writing-style-laptop.webp",
     alt: "Laptop showing a Deer Designer request thread where the designer asks a clear, friendly question about EPS files",
   },
 } as const;

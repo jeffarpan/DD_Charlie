@@ -16,15 +16,15 @@ export const whoWeAre = {
   title: "Who We Are",
   lead: "Deer Designer was created in 2018 by Thiago de Carvalho. The main idea was to give everyone a chance to have professional design help — reliable and always available. Our goal is to democratize design work and to make \"small\" look BIG.",
   cta: { label: "Who We Are", href: routes.whoWeAre },
-  thiago: { src: "/images/what-were-about/thiago.jpg", alt: "Thiago de Carvalho, founder of Deer Designer", label: "Thiago" },
-  team: { src: "/images/what-were-about/team.jpg", alt: "The Deer Designer team together in the studio" },
-  working: { src: "/images/what-were-about/team-working.jpg", alt: "Deer Designer designers working at their desks" },
+  thiago: { src: "/images/what-were-about/thiago.webp", alt: "Thiago de Carvalho, founder of Deer Designer", label: "Thiago" },
+  team: { src: "/images/what-were-about/team.webp", alt: "The Deer Designer team together in the studio" },
+  working: { src: "/images/what-were-about/team-working.webp", alt: "Deer Designer designers working at their desks" },
 } as const;
 
 export const whyWeDoIt = {
   title: "Why We Do It",
   lead: "Good design shouldn't be a Fortune 500 privilege, or a coin flip on whichever freelancer happens to be free this week.",
-  image: { src: "/images/what-were-about/dedicated-pod.jpg", alt: "A Deer Designer pod reviewing printed work together" },
+  image: { src: "/images/what-were-about/dedicated-pod.webp", alt: "A Deer Designer pod reviewing printed work together" },
   eyebrow: "A dedicated pod",
   pod: ["A creative director,", "2 senior designers,", "3 to 4 production designers,", "and a client success manager."],
   body: [

@@ -17,6 +17,10 @@ type PageHeroProps = {
   children?: ReactNode;
   /** Desktop title size override for long single-word titles that must stay inside the right grid line. */
   titleSize?: string;
+  /** Desktop left indent of the title from the divider (Figma: 48 on most pages, 75 on Who We Are). */
+  titleIndent?: string;
+  /** Accent on the same line as the title (Figma Who We Are: "Who We Are"). */
+  inline?: boolean;
 };
 
 const DEFAULT_TITLE_SIZE = "lg:text-[clamp(56px,calc((100vw-var(--spacing-sidebar))*0.16),160px)]";
@@ -25,7 +29,16 @@ const DEFAULT_TITLE_SIZE = "lg:text-[clamp(56px,calc((100vw-var(--spacing-sideba
  * Inner page hero (Figma Colors hero 40000535:888): grid lines at y245 / y647 from the divider to the edge,
  * right line at x1352; title DM Serif 160 at x488; intro right-aligned 57px below. Lines reveal through masks.
  */
-export function PageHero({ title, accent, accentIndent = "0em", intro, children, titleSize = DEFAULT_TITLE_SIZE }: PageHeroProps) {
+export function PageHero({
+  title,
+  accent,
+  accentIndent = "0em",
+  intro,
+  children,
+  titleSize = DEFAULT_TITLE_SIZE,
+  titleIndent = "lg:pl-[48px]",
+  inline,
+}: PageHeroProps) {
   const root = useRef<HTMLElement>(null);
   const hasCopy = Boolean(children) || Boolean(intro?.length);
 
@@ -50,11 +63,14 @@ export function PageHero({ title, accent, accentIndent = "0em", intro, children,
         <span aria-hidden className="hero-hline absolute inset-x-0 top-0 h-px origin-left bg-ink/40" />
         <span aria-hidden className="hero-hline absolute inset-x-0 bottom-0 h-px origin-left bg-ink/40" />
         <span aria-hidden className="hero-vline absolute inset-y-0 right-gutter hidden w-px origin-top bg-ink/40 lg:block" />
-        <h1 className={clsx("px-gutter font-serif text-[clamp(48px,15vw,96px)] leading-[0.84] lg:pl-[48px]", titleSize)}>
+        <h1 className={clsx("px-gutter font-serif text-[clamp(48px,15vw,96px)] leading-[0.84]", titleIndent, titleSize)}>
           <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
-            <span className="hero-title-line block">{title}</span>
+            <span className="hero-title-line block">
+              {title}
+              {inline && accent && <span className="text-green"> {accent}</span>}
+            </span>
           </span>
-          {accent && (
+          {accent && !inline && (
             <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]" style={{ paddingLeft: accentIndent }}>
               <span className="hero-title-line block text-green">{accent}</span>
             </span>

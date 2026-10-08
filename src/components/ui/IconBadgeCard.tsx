@@ -32,7 +32,7 @@ export function IconBadgeCard({ title, body, icon, tone = "white", ring = "page"
         iconSize={iconSize}
         className={clsx("icon-badge absolute left-1/2 -translate-x-1/2", large ? "-top-[50px]" : "-top-10")}
       />
-      <h3 className={clsx("font-serif text-balance", large ? "text-[40px] leading-[0.89]" : "text-h5")}>{title}</h3>
+      <h3 className={clsx("font-serif text-balance whitespace-pre-line", large ? "text-[40px] leading-[0.89]" : "text-h5")}>{title}</h3>
       {body && <p className={clsx("text-muted", large ? "text-body-2" : "text-body-3")}>{body}</p>}
     </article>
   );

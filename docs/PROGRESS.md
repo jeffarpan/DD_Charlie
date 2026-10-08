@@ -23,6 +23,7 @@ Status: ⬜ todo · 🟨 in progress · ✅ done · 🟪 draft (design not final
 - `104b408` feat(how-we-sound): tone sliders (elastic knobs), words use/avoid cards, chat mockup sequence, carousels; sub-nav visible on dark under reduced motion
 - `a8a516c` docs(progress)
 - `c69a84f` feat(how-we-look): hero collage + 5 teaser sections (logo, colour bento w/ animated palette WebP, type cards, icon/brush panel, phone) — clip reveals, staggered blocks, icon pops, type samples slide in
+- `8d872cd` feat(logo): Our Logo page — deer & pencil card (scale + deer wipe), wordmark/icon clear-space diagrams, colour tiles, minimum size, placement mockups, do's & don'ts tiles
 
 ## Global
 - ✅ Navbar `40000595:306` (+ hide on scroll down / show on up, blur backdrop) — `components/layout/Navbar.tsx`
@@ -52,7 +53,7 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 | Who We Are | 40000535:724 | ✅ | ✅ `/what-were-about/who-we-are` |
 | How We Sound | 40000535:2003 | ✅ | ✅ `/how-we-sound` (slides 2–5 missing in Figma) |
 | How We Look | 40000535:2357 | ✅ | ✅ `/how-we-look` |
-| Our Logo | 40000535:2521 | ✅ | ⬜ |
+| Our Logo | 40000535:2521 | ✅ | ✅ `/how-we-look/logo` |
 | Brand Colors | 40000535:885 | ✅ | ✅ `/how-we-look/colors` |
 | Typography | 40000535:1022 | ✅ | ✅ `/how-we-look/typography` (Aa scale-in, alphabet stagger + hover grow, magnetic outline "Download Font", image clip reveal + hover zoom) |
 | Visual Style | 40000535:2940 | ✅ | ⬜ |
@@ -89,3 +90,8 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 - How We Look: Typography teaser CTA reads "Logo Guidelines" in Figma (kept verbatim, links to `/how-we-look/typography`) — should it say "Typography"?
 - How We Look: palette UI tile is a 2.8MB GIF in Figma — converted to animated WebP (0.9MB) + static last frame for reduced motion. An MP4 export would be lighter still.
 - Tokens added: `black #000` (logo construction card), `light-stroke #e3eeee` (brush panel border).
+- Our Logo: Icon section repeats the wordmark copy ("Color Options — Our wordmark comes in Seaglass and White", "Wordmark in Use") — kept verbatim; needs icon-specific copy?
+- Our Logo: Minimum Size labels say "120 px wide" / "80 px wide" but the dimension captions say "120mm" / "80mm" — which unit is right?
+- Our Logo: typos kept verbatim — "deedesigner logo", "professionalisen", "Dont’s".
+- Our Logo: logo artwork rendered from SVG masks in token green instead of the Figma PNGs (`#45b5a0`); "Do not rotate" example rebuilt from the icon + wordmark SVGs (Figma lost the rotation).
+- Token added: `guide #d9d9d9` (clear-space corner squares).

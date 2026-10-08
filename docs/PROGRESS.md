@@ -61,7 +61,7 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 | Visual Style | 40000535:2940 | ✅ | ✅ `/how-we-look/visual-style` |
 | Brand Applications | 40000535:811 | ✅ | ✅ `/how-we-look/brand-applications` |
 | Social Media / Pitch Decks / Print Media | 40000575:727 / :777 / :877 | 🟪 not marked | 🟨 draft — built from Figma as tabs (`/social-media`, `/presentations`, `/print`) |
-| The Good Stuff | 40000551:286 | 🟪 not marked | ⬜ |
+| The Good Stuff | 40000551:286 | 🟪 not marked | 🟨 draft (built from Figma, live search + Category filter) |
 | Menu | 40000535:1817 | 🟪 not marked (use component 108:205) | ⬜ |
 
 ## Open questions
@@ -103,3 +103,9 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 - Brand Applications: Figma overlaps the second bento row by 61px; that only clears the paragraph at the full 867px column, so below 1440 the rows sit apart (no overlap).
 - Brand Applications: social mockup copy ("No retainers. No surprises.", "12,480 followers", "248 posts", etc.) is mock content from Figma — confirm it's OK to publish.
 - Tokens added: `mock-grey #6b6b6b`, `mock-paper #e9e9ea` (mockups), `stroke-primary #e0e0e0` (Figma `stroke-fill/primary`, tab buttons).
+
+- **The Good Stuff:** frame isn't marked FINAL → built as draft from the current Figma copy.
+- **The Good Stuff:** "Download All" has no file/URL — rendered as a non-interactive button (`aria-disabled`). Need the asset pack link.
+- **The Good Stuff:** Format and Use dropdowns have no options in Figma — rendered disabled. Category lists the 8 card titles. What should Format/Use contain?
+- **The Good Stuff:** "View More" has no target — assumed: Logos→Our Logo, Colors→Brand Colors, Typography→Typography, Icons/Photography/Graphic Elements/Custom visual expressions→Visual Style sections, Templates→Brand Applications. Confirm or provide asset library URLs. Item counts (10/10/6/18/20/55/24/76) shown as-is from Figma.
+- **The Good Stuff:** no empty-state copy for a search with no results (grid is just empty; screen readers hear "0 / 8"). Need a line from Zoe. Badge font in Figma is Roboto → rendered in Outfit (brand font).

@@ -43,6 +43,11 @@
   --color-light-stroke: #e3eeee;
   /* Figma Our Logo clear-space diagram corner squares (40000535:2607, used at 20%) */
   --color-guide: #d9d9d9;
+  /* Brand Applications mockups (Figma social post card meta text, print book backdrop) */
+  --color-mock-grey: #6b6b6b;
+  --color-mock-paper: #e9e9ea;
+  /* Figma variable `stroke-fill/primary` (Brand Applications tab buttons) */
+  --color-stroke-primary: #e0e0e0;
   --color-transparent: transparent;
   --color-current: currentColor;
 

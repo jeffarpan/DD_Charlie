@@ -25,6 +25,7 @@ Status: ⬜ todo · 🟨 in progress · ✅ done · 🟪 draft (design not final
 - `c69a84f` feat(how-we-look): hero collage + 5 teaser sections (logo, colour bento w/ animated palette WebP, type cards, icon/brush panel, phone) — clip reveals, staggered blocks, icon pops, type samples slide in
 - `8d872cd` feat(logo): Our Logo page — deer & pencil card (scale + deer wipe), wordmark/icon clear-space diagrams, colour tiles, minimum size, placement mockups, do's & don'ts tiles
 - `edf9227` feat(visual-style): photography collage (clip reveals), iconography row (icon pop), brush blobs / line art / accents panels
+- `9f09a69` feat(brand-applications): tabbed bento — Website, Social Media (live HTML story/post/profile mockups), Presentations & Pitch Decks, Print Media; ARIA tabs (arrows/Home/End), each tab has its SITEMAP URL (replaceState, no reload)
 
 ## Global
 - ✅ Navbar `40000595:306` (+ hide on scroll down / show on up, blur backdrop) — `components/layout/Navbar.tsx`
@@ -58,8 +59,8 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 | Brand Colors | 40000535:885 | ✅ | ✅ `/how-we-look/colors` |
 | Typography | 40000535:1022 | ✅ | ✅ `/how-we-look/typography` (Aa scale-in, alphabet stagger + hover grow, magnetic outline "Download Font", image clip reveal + hover zoom) |
 | Visual Style | 40000535:2940 | ✅ | ✅ `/how-we-look/visual-style` |
-| Brand Applications | 40000535:811 | ✅ | ⬜ |
-| Social Media / Pitch Decks / Print Media | 40000575:727 / :777 / :877 | 🟪 not marked | ⬜ |
+| Brand Applications | 40000535:811 | ✅ | ✅ `/how-we-look/brand-applications` |
+| Social Media / Pitch Decks / Print Media | 40000575:727 / :777 / :877 | 🟪 not marked | 🟨 draft — built from Figma as tabs (`/social-media`, `/presentations`, `/print`) |
 | The Good Stuff | 40000551:286 | 🟪 not marked | ⬜ |
 | Menu | 40000535:1817 | 🟪 not marked (use component 108:205) | ⬜ |
 
@@ -98,3 +99,7 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 - Token added: `guide #d9d9d9` (clear-space corner squares).
 - Visual Style: all three section leads are Figma placeholder ("This is just placeholder text…") — kept verbatim; need real copy for Photography, Iconography, Graphic Elements.
 - Visual Style: photos exported from Figma PNGs (1–2.4MB each) and saved as JPG at 2× slot size (50–115KB).
+- Brand Applications: the three tab frames (Social / Decks / Print) aren't marked final — built from Figma as-is, status draft; confirm before launch.
+- Brand Applications: Figma overlaps the second bento row by 61px; that only clears the paragraph at the full 867px column, so below 1440 the rows sit apart (no overlap).
+- Brand Applications: social mockup copy ("No retainers. No surprises.", "12,480 followers", "248 posts", etc.) is mock content from Figma — confirm it's OK to publish.
+- Tokens added: `mock-grey #6b6b6b`, `mock-paper #e9e9ea` (mockups), `stroke-primary #e0e0e0` (Figma `stroke-fill/primary`, tab buttons).

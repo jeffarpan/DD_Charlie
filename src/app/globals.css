@@ -41,6 +41,8 @@
   /* Figma How We Look: logo construction card fill (40000535:2422) + brush panel stroke (40000605:2894) */
   --color-black: #000000;
   --color-light-stroke: #e3eeee;
+  /* Figma Our Logo clear-space diagram corner squares (40000535:2607, used at 20%) */
+  --color-guide: #d9d9d9;
   --color-transparent: transparent;
   --color-current: currentColor;
 

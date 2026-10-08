@@ -60,7 +60,7 @@
   --spacing-lg: 24px;
   --spacing-3xl: 24px;
   --spacing-xl6: 72px;
-  --spacing-gutter: clamp(16px, 6vw, 88px);
+  --spacing-gutter: clamp(16px, 6.111vw, 88px);
   --spacing-sidebar: 440px;
 
   --radius-btn: 12px;
@@ -93,13 +93,21 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Figma Navbar 40000595:306 @1440: py 50 · logo 202×40 · gap 29 · controls 52 · 1px border.
+   ≥768 every value is (Figma px / 1440) vw, capped at Figma; <768 compact 65px bar. */
 :root {
-  --nav-h: 80px;
+  --nav-py: 12px;
+  --nav-ctl: 40px;
+  --nav-logo: 31px;
+  --nav-gap: 16px;
+  --nav-h: calc(var(--nav-py) * 2 + var(--nav-ctl) + 1px);
 }
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   :root {
-    /* Figma Navbar: py 50 + 52 + 1px border */
-    --nav-h: 153px;
+    --nav-py: clamp(12px, 3.472vw, 50px);
+    --nav-ctl: clamp(40px, 3.611vw, 52px);
+    --nav-logo: clamp(31px, 2.778vw, 40px);
+    --nav-gap: clamp(16px, 2.014vw, 29px);
   }
 }
 

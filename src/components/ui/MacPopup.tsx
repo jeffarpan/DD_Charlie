@@ -23,7 +23,7 @@ export function MacPopup({ title, body, cta, className }: MacPopupProps) {
         alt=""
         width={502}
         height={300}
-        className="pointer-events-none absolute -right-[110px] -bottom-16 -z-10 h-[300px] w-[502px] object-cover object-bottom opacity-6"
+        className="pointer-events-none absolute -right-[110px] -bottom-16 -z-10 h-[300px] w-[502px] max-w-none object-cover object-bottom opacity-6"
       />
       <div aria-hidden className="flex gap-[10px]">
         <span className="size-[10px] rounded-full bg-orange" />

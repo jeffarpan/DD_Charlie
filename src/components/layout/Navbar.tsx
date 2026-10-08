@@ -18,9 +18,9 @@ type NavbarProps = {
 
 function LogoAndBurger({ menuOpen, onMenuToggle }: NavbarProps) {
   return (
-    <div className="flex items-center gap-4 lg:gap-[29px]">
+    <div className="flex items-center gap-[var(--nav-gap)]">
       <TransitionLink href={routes.home} aria-label={navbar.logoAlt} className="block">
-        <SvgMask {...LOGO_WORDMARK} className="h-[30px] text-green lg:h-10" />
+        <SvgMask {...LOGO_WORDMARK} className="h-[var(--nav-logo)] text-green" />
       </TransitionLink>
       <button
         type="button"
@@ -49,8 +49,8 @@ function LogoAndBurger({ menuOpen, onMenuToggle }: NavbarProps) {
 
 function SearchButton() {
   return (
-    <button type="button" aria-label={navbar.searchLabel} className="size-11 shrink-0 sm:size-[52px]">
-      <Image src="/images/icons/search.svg" alt="" width={52} height={52} />
+    <button type="button" aria-label={navbar.searchLabel} className="size-[var(--nav-ctl)] shrink-0">
+      <Image src="/images/icons/search.svg" alt="" width={52} height={52} className="size-full" />
     </button>
   );
 }
@@ -96,9 +96,9 @@ export function Navbar(props: NavbarProps) {
         )}
       >
         <LogoAndBurger {...props} />
-        <div className="flex items-center gap-2 sm:gap-[14px]">
+        <div className="flex items-center gap-[clamp(8px,0.972vw,14px)]">
           <Magnetic>
-            <AudioToggle className="max-sm:h-11 max-sm:w-11" />
+            <AudioToggle />
           </Magnetic>
           <SearchButton />
         </div>
@@ -106,10 +106,10 @@ export function Navbar(props: NavbarProps) {
 
       {inner && (
         <>
-          <div className="fixed top-[56px] left-gutter z-50 hidden lg:block">
+          <div className="fixed top-[calc(var(--nav-py)+(var(--nav-ctl)-var(--nav-logo))/2)] left-gutter z-50 hidden lg:block">
             <LogoAndBurger {...props} />
           </div>
-          <div className="absolute top-[50px] right-gutter z-40 hidden lg:block">
+          <div className="absolute top-[var(--nav-py)] right-gutter z-40 hidden lg:block">
             <SearchButton />
           </div>
         </>

@@ -86,7 +86,7 @@ export function Menu({ open, origin, onClose }: MenuProps) {
 
       <div className="flex h-[var(--nav-h)] items-center gap-[24px] px-gutter">
         <TransitionLink href={routes.home} onClick={onClose} aria-label={navbar.logoAlt}>
-          <SvgMask {...LOGO_WORDMARK} className="h-[30px] text-white lg:h-10" />
+          <SvgMask {...LOGO_WORDMARK} className="h-[var(--nav-logo)] text-white" />
         </TransitionLink>
         <button
           ref={closeBtn}

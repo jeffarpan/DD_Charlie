@@ -48,7 +48,7 @@ export function SpecimenCard({ specimen }: { specimen: Specimen }) {
   );
 
   return (
-    <article className={clsx("relative overflow-clip rounded-specimen border", v.card)}>
+    <article ref={root} className={clsx("relative overflow-clip rounded-specimen border", v.card)}>
       <div className="relative flex flex-col gap-6 px-6 pt-8 pb-10 sm:px-[60px] sm:pt-[50px] sm:pb-[57px] min-[1300px]:block">
         <div className={clsx("flex flex-wrap items-end", f.gap)}>
           <Image

@@ -54,8 +54,13 @@ export function HomeHero() {
           ease: "power1.in",
           scrollTrigger: {
             trigger: root.current,
-            start: "bottom bottom",
+            // "bottom bottom", clamped to 0: a hero shorter than the viewport must not be pinned bottom-aligned.
+            start: () => {
+              const el = root.current;
+              return el ? Math.max(0, el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight) : 0;
+            },
             end: "+=100%",
+            invalidateOnRefresh: true,
             pin: true,
             pinSpacing: false,
             scrub: 1,

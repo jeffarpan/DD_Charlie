@@ -16,6 +16,7 @@ Status: ⬜ todo · 🟨 in progress · ✅ done · 🟪 draft (design not final
 - `2a89082` feat(brand): SVG wordmark, Brand OS and footer antler replace PNG/per-letter assets
 - `ada0cdd` feat(shell): inner page shell — sidebar navbar, sliding sub-nav, section colour transitions, mask-reveal hero, toast
 - `e1127b6` feat(colors): Brand Colors page — swatch fly-in, tilt, copy HEX toast, scramble numbers, color rules
+- `21a244b` feat(typography): Typography page — specimen cards, Aa scale-in, alphabet stagger, magnetic Download Font, The Rule image reveal
 
 ## Global
 - ✅ Navbar `40000595:306` (+ hide on scroll down / show on up, blur backdrop) — `components/layout/Navbar.tsx`
@@ -47,7 +48,7 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 | How We Look | 40000535:2357 | ✅ | ⬜ |
 | Our Logo | 40000535:2521 | ✅ | ⬜ |
 | Brand Colors | 40000535:885 | ✅ | ✅ `/how-we-look/colors` |
-| Typography | 40000535:1022 | ✅ | ⬜ |
+| Typography | 40000535:1022 | ✅ | ✅ `/how-we-look/typography` (Aa scale-in, alphabet stagger + hover grow, magnetic outline "Download Font", image clip reveal + hover zoom) |
 | Visual Style | 40000535:2940 | ✅ | ⬜ |
 | Brand Applications | 40000535:811 | ✅ | ⬜ |
 | Social Media / Pitch Decks / Print Media | 40000575:727 / :777 / :877 | 🟪 not marked | ⬜ |
@@ -55,7 +56,11 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 | Menu | 40000535:1817 | 🟪 not marked (use component 108:205) | ⬜ |
 
 ## Open questions
-- Downloadable files (font package, logos) for The Good Stuff — not received yet.
+- Downloadable files (font package, logos) for The Good Stuff — not received yet. Typography "Download Font" ×3 + "Download Font Package" link to `/the-good-stuff` until real files exist.
+- Typography popup copy looks like placeholder/typo, kept verbatim from Figma: "Based from the brand rules and & how the the brand font works."
+- Typography hero right text ("Give it some personality." / "Our graphics are where…") reads like Visual Style copy — confirm with Zoe.
+- Typography "The Rule" grid reuses the same team photo twice (Figma does the same) — confirm or send a second image.
+- New tokens from Figma: `--color-grey-12 #221d1e`, `--color-orange-7 #15110f` (Primary card gradient), `--radius-specimen 30px`.
 - Search icon in navbar — what does it search? (assume: page/section quick search)
 - Menu component sub-links (copy file `108:205`) follow the OLD sitemap — confirm with Zoe which sub-links to show. **Current build:** child pages from SITEMAP.md (What We're About → Who We Are; How We Look → Logo/Colors/Typography/Visual Style/Brand Applications; How We Sound & The Good Stuff → none).
 - Logo SVG resolved (rendered in token green `#50A3A4` per Arpan; source file fill was `#5bbba1`). Still missing: antler-only `logo-icon.svg`.

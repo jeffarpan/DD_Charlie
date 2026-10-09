@@ -133,6 +133,13 @@
   }
 }
 
+/* All DM Serif is bold (Chris). DM Serif Display only ships 400, so the browser synthesises the bold. */
+@layer utilities {
+  .font-serif {
+    font-weight: 700;
+  }
+}
+
 /* Lenis */
 html.lenis,
 html.lenis body {

@@ -39,6 +39,7 @@ Known text styles:
 - `Heading/H5`: DM Serif Display, 24px / 30px, letter-spacing -0.15px
 - `Label/Label-1/Bold`: Outfit Bold 700, 16px / 22px, letter-spacing -0.18px
 - Hero display (H1): DM Serif Display, ~140–160px desktop → use `clamp(56px, 11vw, 160px)`; tight line-height ~0.9
+- **All DM Serif is bold** (Chris, 9 Oct). The font only ships 400, so `.font-serif` sets weight 700 in `globals.css` and the browser synthesises the bold.
 - Other sizes: pull exact values from Figma node when building each section.
 
 ## Spacing

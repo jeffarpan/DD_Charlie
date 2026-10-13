@@ -1,4 +1,4 @@
-/** Typography page copy. Source: Figma Typography 40000535:1022 (hero :1025 + popup 40000606:1085, cards :1062 / :1124 / :1186, Rule :1248). */
+/** Typography page copy. Source: Figma Typography 40000687:928 (hero :929, Usage :1163, Rule :1190). */
 
 import type { SubNavSection } from "@/components/layout/SubNav";
 import { routes } from "./site";
@@ -11,10 +11,10 @@ export const typographyHero = {
     cta: { label: "Download Font Package", href: routes.theGoodStuff },
   },
   aside: {
-    lead: "Give it some personality.",
+    lead: "Make it look like us.",
     body: [
-      "Our graphics are where Deer Designer gets to have a little fun. They should feel bold, playful, and unmistakably ours, while still having a reason to be there.",
-      "Think unexpected shapes, expressive details, and visual ideas that make people stop and look.",
+      "Our type system balances personality with clarity. From bold, attention-grabbing headings to easy-to-read body copy and expressive accent fonts, each typeface has a job to do.",
+      "Use them with intention to keep every design unmistakably Deer Designer.",
     ],
   },
 } as const;
@@ -23,6 +23,7 @@ export const typographySections: SubNavSection[] = [
   { id: "primary", label: "Primary", theme: "dark" },
   { id: "body", label: "Body", theme: "light" },
   { id: "accent", label: "Accent", theme: "tint" },
+  { id: "usage", label: "Usage", theme: "dark" },
   { id: "the-rule", label: "The Rule", theme: "light" },
 ];
 
@@ -80,12 +81,31 @@ export const specimens: Specimen[] = [
   },
 ];
 
+/** Figma Usage 40000687:1163 — sample stack with a role callout on each line. */
+export const typeUsage = {
+  line1: "This is just a",
+  script: "Placeholder Text",
+  line2: "placeholder headline.",
+  subhead: "This is just a placeholder headline.",
+  body: "This is just placeholder text. Don’t be alarmed, this is just here to fill up space since your finalized copy isn’t ready yet. Once we have your content finalized, we’ll replace this placeholder text with your real content.",
+  cta: "CTA Button",
+  notes: [
+    "Mr. Dafoe - Used for accents.",
+    "DM Serif Display Bold - Used for headlines.",
+    "DM Serif Display Bold - Used for headlines.",
+    "Outfit - Used for paragraphs.",
+    "Outfit Bold - Used for paragraphs.",
+  ],
+} as const;
+
 export const theRule = {
   title: "The Rule",
   lead: "Know what each font is here to do. Mix them with intention, not just because they look good together.",
   leadBold: "Clear where it needs to be. Playful where it can be.",
   images: {
-    team: { src: "/images/typography/rule-team.webp", alt: "Deer Designer team working together around a studio table" },
-    construction: { src: "/images/typography/rule-logo-construction.webp", alt: "Deer Designer logo construction grid in teal on black" },
+    billboard: { src: "/images/typography/rule-billboard.webp", alt: "Outdoor billboard that reads Your design team beside the Deer Designer team" },
+    poster: { src: "/images/typography/rule-poster.webp", alt: "Poster quoting Stefani Harris: It’s too hard to pick just one" },
+    monitor: { src: "/images/typography/rule-monitor.webp", alt: "Monitor reading Freelancers forget you between projects, on teal with a yellow brush shape" },
+    blob: "/images/typography/rule-blob.svg",
   },
 } as const;

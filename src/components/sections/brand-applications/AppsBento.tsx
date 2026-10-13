@@ -18,7 +18,9 @@ export function AppsBento({ a, b, c, d }: BentoProps) {
         <div className="flex flex-col gap-5 md:gap-10">
           <div data-reveal>{b}</div>
           <p data-reveal className="text-body">
-            {appsIntro.body}
+            {appsIntro.bodyBefore}
+            <strong className="font-bold">{appsIntro.bodyBold}</strong>
+            {appsIntro.bodyAfter}
           </p>
         </div>
       </div>

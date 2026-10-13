@@ -14,7 +14,7 @@ export function Photography() {
   const p = photography.photos;
   return (
     <ShellSection id={s.id} theme={s.theme}>
-      <SectionIntro title={photography.title} lead={photography.lead} />
+      <SectionIntro title={photography.title} kicker={photography.kicker} body={photography.body} />
       <div className={`mt-10 flex flex-col lg:mt-[60px] ${GAP}`}>
         <div className={`grid md:aspect-[867/446] md:grid-cols-[329fr_513fr] ${GAP}`}>
           <div className={`grid grid-cols-2 md:grid-cols-1 md:grid-rows-[220fr_201fr] ${GAP}`}>

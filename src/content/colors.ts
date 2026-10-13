@@ -50,7 +50,11 @@ export const secondary = {
 
 export const neutrals = {
   title: "Neutrals",
-  lead: "For variety, accents, and a little more personality.",
+  /** Two paragraphs in Figma Neutrals 40000535:967 (the old file repeated the Secondary lead). */
+  lead: [
+    "Balance the brighter colors and give our designs room to breathe.",
+    "Use them for backgrounds, layouts, and supporting elements to keep things clear, balanced, and easy on the eyes.",
+  ],
   swatches: [
     { name: "Ink", token: "ink", hex: "#191516", rgb: ["25", "21", "22"], hsl: ["345", "9%", "9%"], cmyk: ["0", "6", "12", "90"], onDark: true },
     { name: "White", token: "white", hex: "#ffffff", rgb: ["255", "255", "255"], hsl: ["0", "0%", "100%"], cmyk: ["0", "0", "0", "0"], onDark: false },

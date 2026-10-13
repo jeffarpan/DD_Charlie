@@ -48,7 +48,16 @@ export function Neutrals() {
   return (
     <ShellSection id={sNeutrals.id} theme={sNeutrals.theme}>
       <div className="flex flex-col gap-[60px] min-[1400px]:flex-row min-[1400px]:items-center">
-        <SectionTitle title={neutrals.title} lead={neutrals.lead} className="min-[1400px]:flex-1" />
+        <SectionTitle
+          title={neutrals.title}
+          lead={
+            <>
+              {neutrals.lead[0]}
+              <span className="mt-[1.15em] block">{neutrals.lead[1]}</span>
+            </>
+          }
+          className="min-[1400px]:flex-1"
+        />
         <SwatchGroup className="flex w-full max-w-[404px] flex-col min-[1400px]:flex-1">
           <div className="swatch-fly relative z-10 -mb-[71px]">
             <SwatchCard swatch={ink} className="justify-between sm:items-start sm:h-[218px]" />

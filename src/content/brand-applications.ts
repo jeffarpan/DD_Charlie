@@ -12,7 +12,10 @@ export const appsSections: SubNavSection[] = [{ id: "put-to-work", label: "Put t
 export const appsIntro = {
   title: "Put the brand to work.",
   lead: "A brand doesn’t live in a brand guide. It lives in the things people actually see, click, read, and use.",
-  body: "Here’s how Deer Designer comes to life across different touchpoints, from digital and social to presentations, marketing materials, and beyond. The goal is simple: stay recognizably Deer Designer wherever we show up.",
+  bodyBefore: "Here’s how Deer Designer comes to life ",
+  bodyBold: "across different touchpoints",
+  bodyAfter:
+    ", from digital and social to presentations, marketing materials, and beyond. The goal is simple: stay recognizably Deer Designer wherever we show up.",
 } as const;
 
 export type AppTabId = "website" | "social" | "presentations" | "print";

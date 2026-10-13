@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { InnerPageShell } from "@/components/layout/InnerPageShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { SpecimenSections, TheRule, TypographyHeroContent } from "@/components/sections/typography/TypographySections";
+import { UsageSection } from "@/components/sections/typography/TypeUsage";
 import { typographyHero, typographySections } from "@/content/typography";
 
 export const metadata: Metadata = { title: "Typography — Deer Designer Brand OS" };
@@ -18,6 +19,7 @@ export default function TypographyPage() {
         }
       >
         <SpecimenSections />
+        <UsageSection />
         <TheRule />
       </InnerPageShell>
     </main>

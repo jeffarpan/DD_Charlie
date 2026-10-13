@@ -77,14 +77,14 @@ export function Menu({ open, origin, onClose }: MenuProps) {
       aria-modal="true"
       aria-hidden={!open}
       inert={!open}
-      className="invisible fixed inset-0 z-[60] overflow-y-auto bg-green text-white"
+      className="invisible fixed inset-0 z-[60] overflow-hidden bg-green text-white"
       data-lenis-prevent
     >
       <span aria-hidden className="menu-line absolute inset-y-0 left-[392px] hidden w-px origin-top bg-light-1/40 lg:block" />
-      <span aria-hidden className="menu-line absolute top-[272px] left-0 hidden h-px w-[392px] origin-left bg-light-1/40 lg:block" />
-      <span aria-hidden className="menu-line absolute top-[674px] left-0 hidden h-px w-[392px] origin-left bg-light-1/40 lg:block" />
+      <span aria-hidden className="menu-line absolute top-[31%] left-0 hidden h-px w-[392px] origin-left bg-light-1/40 lg:block" />
+      <span aria-hidden className="menu-line absolute top-[78%] left-0 hidden h-px w-[392px] origin-left bg-light-1/40 lg:block" />
 
-      <div className="flex h-[var(--nav-h)] items-center gap-[24px] px-gutter">
+      <div className="flex h-[var(--nav-h)] shrink-0 items-center gap-[24px] px-gutter">
         <TransitionLink href={routes.home} onClick={onClose} aria-label={navbar.logoAlt}>
           <SvgMask {...LOGO_WORDMARK} className="h-[var(--nav-logo)] text-white" />
         </TransitionLink>
@@ -100,7 +100,7 @@ export function Menu({ open, origin, onClose }: MenuProps) {
         </button>
       </div>
 
-      <div className="flex gap-5 px-gutter pb-12 lg:-mt-12 lg:pr-[4.3vw]" onPointerLeave={() => setHovered(null)}>
+      <div className="flex h-[calc(100dvh-var(--nav-h))] min-h-0 gap-5 px-gutter pt-2 pb-8 lg:pr-[4.3vw] lg:pb-10" onPointerLeave={() => setHovered(null)}>
         <ul className="hidden w-[333px] shrink-0 flex-col justify-center gap-xs lg:flex" aria-label="Sub pages">
           {subLinks.map((link, i) => (
             <li key={link.href} className="menu-sub" style={{ animation: `menu-sub-in 0.4s ${i * 0.04}s both` }}>
@@ -110,16 +110,16 @@ export function Menu({ open, origin, onClose }: MenuProps) {
             </li>
           ))}
         </ul>
-        <nav className="flex min-h-[min(656px,70vh)] flex-1 flex-col justify-between py-10 text-right">
+        <nav className="flex min-h-0 flex-1 flex-col justify-between py-6 text-right lg:py-10">
           {menu.map((item, i) => (
-            <div key={item.href} className="overflow-hidden pb-[0.08em]">
+            <div key={item.href} className="overflow-hidden py-[0.06em]">
               <TransitionLink
                 href={item.href}
                 onClick={onClose}
                 onPointerEnter={() => setHovered(i)}
                 onFocus={() => setHovered(i)}
                 className={clsx(
-                  "menu-link inline-block font-serif text-[clamp(36px,11vw,118px)] leading-[1.05] whitespace-nowrap text-light-1 transition-[opacity,filter] duration-300 lg:text-[clamp(40px,calc(12.05vw-55.5px),118px)]",
+                  "menu-link inline-block font-serif text-[clamp(32px,min(11vw,11vh),118px)] leading-none whitespace-nowrap text-light-1 transition-[opacity,filter] duration-300 lg:text-[clamp(40px,min(8.2vw,12vh),118px)]",
                   hovered !== null && hovered !== i && "opacity-40 blur-[3.1px]",
                 )}
               >

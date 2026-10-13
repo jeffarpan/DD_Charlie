@@ -34,7 +34,7 @@ export function BrandApplicationsPage({ tab }: { tab: AppTabId }) {
         }
       >
         <ShellSection id={s.id} theme={s.theme}>
-          <SectionTitle title={appsIntro.title} lead={<span className="block max-w-[425px]">{appsIntro.lead}</span>} />
+          <SectionTitle title={appsIntro.title} lead={appsIntro.lead} />
           <AppsTabs initial={tab} panels={panels} />
         </ShellSection>
       </InnerPageShell>

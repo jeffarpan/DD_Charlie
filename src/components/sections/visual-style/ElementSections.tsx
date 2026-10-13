@@ -13,7 +13,7 @@ export function Iconography() {
   const s = visualSections[1];
   return (
     <ShellSection id={s.id} theme={s.theme}>
-      <SectionIntro title={iconography.title} lead={iconography.lead} />
+      <SectionIntro title={iconography.title} kicker={iconography.kicker} body={iconography.body} />
       <div className="relative mt-[55px] pt-[45px]">
         <span aria-hidden className="absolute top-0 -right-gutter -left-gutter h-px bg-current opacity-40 lg:-left-[48px]" />
         <StaggerReveal badgeStagger={0.04}>
@@ -46,7 +46,7 @@ export function GraphicElements() {
   const { blobs, lineArt, accents } = graphicElements;
   return (
     <ShellSection id={s.id} theme={s.theme}>
-      <SectionIntro title={graphicElements.title} lead={graphicElements.lead} />
+      <SectionIntro title={graphicElements.title} kicker={graphicElements.kicker} body={graphicElements.body} />
       <StaggerReveal className={clsx("mt-12 flex flex-col lg:mt-[100px]", GAP)} badgeStagger={0.08}>
         <Panel title={blobs.title} gap="gap-6">
           <ul aria-hidden className="grid grid-cols-3 gap-x-[9px] gap-y-4 sm:grid-cols-5">

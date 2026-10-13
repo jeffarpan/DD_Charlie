@@ -6,11 +6,6 @@ import { lookTeasers } from "./how-we-look";
 const IMG = "/images/visual-style";
 const LOOK = "/images/how-we-look";
 
-/** Figma placeholder copy, kept verbatim until Zoe sends the real text (logged in PROGRESS). */
-const PLACEHOLDER =
-  "This is just placeholder text. Don’t be alarmed, this is just here to fill up space since your finalized copy isn’t ready yet. Once we have your content finalized, we’ll replace this placeholder text with your real content.";
-const PLACEHOLDER_2 = "Sometimes it’s nice to put in text just to get an idea of how text will fill in a space on your website.";
-
 export const visualHero = {
   title: "Visual",
   accent: "Style",
@@ -28,7 +23,8 @@ export const visualSections: SubNavSection[] = [
 
 export const photography = {
   title: "Photography & Image Style",
-  lead: [PLACEHOLDER],
+  kicker: "Real work. Real personality.",
+  body: "Our imagery captures the people, ideas, and creative process behind Deer Designer. Keep it candid, warm, and full of character. Show genuine collaboration, thoughtful work, and the humans behind the designs. Avoid stiff poses and overly polished stock-photo vibes.",
   photos: {
     teamSofa: { src: `${IMG}/photo-team-sofa.webp`, alt: "Designer showing work on a laptop to two colleagues on a sofa" },
     teamGroup: { src: `${IMG}/photo-team-group.jpg`, alt: "Creative team posing together in a colourful studio" },
@@ -43,13 +39,15 @@ export const photography = {
 
 export const iconography = {
   title: "Iconography",
-  lead: [PLACEHOLDER, PLACEHOLDER_2],
+  kicker: "Keep it clear. Keep it consistent.",
+  body: "Our icons make information easier to understand at a glance. Keep them simple, cohesive, and purposeful. Every icon should help communicate, not just fill space.",
   icons: lookTeasers.visualStyle.icons,
 } as const;
 
 export const graphicElements = {
   title: "Graphic Elements & Shapes",
-  lead: [PLACEHOLDER, PLACEHOLDER_2],
+  kicker: "Give it some character.",
+  body: "Our graphic elements add personality and a little surprise to the brand. Use them to grab attention, add emphasis, and make designs feel unmistakably Deer Designer.",
   blobs: {
     title: "Brush Blobs",
     items: [

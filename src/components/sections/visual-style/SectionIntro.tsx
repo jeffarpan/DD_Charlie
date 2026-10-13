@@ -1,18 +1,11 @@
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { StaggerReveal } from "@/components/motion/StaggerReveal";
 
-/** Section title + multi-paragraph lead (Figma: 20px under the title, empty line between paragraphs). */
-export function SectionIntro({ title, lead }: { title: string; lead: readonly string[] }) {
+/** Section title, bold kicker, then the body line (Figma: 20px under the title, then the paragraph). */
+export function SectionIntro({ title, kicker, body }: { title: string; kicker: string; body: string }) {
   return (
     <div>
-      <SectionTitle title={title} />
-      <StaggerReveal className="mt-5 text-body">
-        {lead.map((p, i) => (
-          <p key={i} data-reveal className={i > 0 ? "mt-[1.4em]" : undefined}>
-            {p}
-          </p>
-        ))}
-      </StaggerReveal>
+      <SectionTitle title={title} lead={<strong className="font-bold">{kicker}</strong>} />
+      <p className="mt-5 text-body">{body}</p>
     </div>
   );
 }

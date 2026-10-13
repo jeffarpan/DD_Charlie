@@ -34,14 +34,18 @@ Status: ⬜ todo · 🟨 in progress · ✅ done · 🟪 draft (design not final
 - `75c4c37` fix(home): 'One brand…' headline no longer touches / hides behind the leaving card stack — the stack exit and the headline entry now share one linear speed, headline starts one gutter + 5vw behind the last card, then travels on to the Figma rest x. Measured min gap while both visible: 153px @1440, 83px @768, 41px @375; 'O' never covered. End state unchanged.
 - feat(home): hovering the hero lockup (mouse only) replays the logo-reveal video from the start once the intro play has finished; re-hovering mid-play doesn't restart it. Touch devices unchanged.
 - style(type): all DM Serif text is bold site-wide (Chris, 9 Oct) — `.font-serif { font-weight: 700 }` in globals.css. DM Serif Display has no real bold, so it is browser-synthesised. Checked every route at 375/768/1024/1440/1920: every serif element computes 700, no page overflow, no titles clipped.
-- feat(home): Hero Opt 2 (`40000709:379`) replaces the photo-collage lockup. "Brand OS" mask-slides in, 10 tilted cards open from the centre into the Figma fan (white edge glows, left card on top), tagline + intro fade up under the fan. Scroll dim pin unchanged. Reduced motion shows the settled frame. Fan photos are WebP. Old lockup video component is unused on the homepage.
+- feat(home): Hero Opt 2 (`40000709:379`) replaces the photo-collage lockup. "Brand OS" mask-slides in, 10 tilted cards open from the centre into the Figma fan (white edge glows, left card on top), tagline + intro fade up under the fan. Scroll dim pin unchanged. Reduced motion shows the settled frame. Fan photos are WebP. Old lockup video component is unused on the homepage. The fan then keeps sliding (32s loop, paused off-screen; reduced motion stays still).
+- Brand Applications (`40000535:811` + tabs Social `40000575:727`, Decks `40000575:777`, Print `40000575:877`): lead is one line across the column, and “across different touchpoints” is bold. The four bentos were already the Updated Design frames.
+- fix(menu): titles no longer sit against the top of a short window. The stack fills the space under the logo (Figma y105 / 656), type scales with vh, and the left rules track 31% / 78% instead of fixed 272 / 674.
+- Updated Design check of What We’re About `40000535:588`, Who We Are `:724`, How We Sound `:2003`, How We Look `:2357`, Our Logo `:2521`, and Brand Colors `:885`: copy and section structure already matched the frames. The one delta was Neutrals, which had been repeating the Secondary lead; it now uses the two Figma paragraphs (“Balance the brighter colors…” / “Use them for backgrounds…”).
+- Updated Design pass (file `SDvSE8XS8YE9IikJzCLoHD`, not pushed): Typography hero aside is now “Make it look like us.” + the type-system paragraphs, and a Usage section (`40000687:1163`) sits between Accent and The Rule (sub-nav included). The Rule photos are the Updated Design set (`40000687:1206`–`:1208`): the “Your design team” billboard, the Stefani Harris poster, and the teal monitor card with the yellow brush. Visual Style section leads replaced the placeholder paragraphs (Photography / Iconography / Graphic Elements). The Good Stuff grid adds Business Cards and Letterheads (`40000716:269`); Category, Format, and Use dropdowns use the Figma menus. How We Sound, Brand Applications, How We Look, What We’re About, and Our Logo copy already matched the Updated Design frames. Colors matched except the Neutrals lead, updated in the check above.
 
 ## Global
 - ✅ Navbar `40000595:306` (+ hide on scroll down / show on up, blur backdrop) — `components/layout/Navbar.tsx`
 - 🟪 Menu overlay `40000535:1817` + hover from `108:205` (others dim 40% + blur 3.1px, sub-links stagger in) — design not marked final
 - ✅ Footer `40000595:423` (antler mask "draw" sweep on enter, magnetic Back to top → Lenis scrollTo 0)
 - ✅ InnerPageShell (440px sidebar, divider, page bg/text colour interpolates between section themes on scroll), ShellSection (data-theme light/dark/tint), SubNavSidebar (y245 → sticky y120, sliding indicator, green/orange) + SubNavChips (< 1024px), PageHero (mask line reveal, optional accent line, custom content slot), SectionTitle, Toast (`showToast`), Button, IconBadge/IconBadgeCard, MacPopup
-- ✅ AudioToggle ("Play audio version" / "Pause audio version", equalizer bars, hidden where `audioByRoute` has no file)
+- ✅ AudioToggle ("Play audio version" / "Pause audio version", equalizer bars, hidden where `audioByRoute` has no file). Homepage file is Thiago’s script (`public/audio/home.mp3`, 59s, from `Thiago Script.oga`).
 - ✅ Inner-page navbar variant ≥1024 (Figma 40000535:903): logo + hamburger fixed in the sidebar, search top-right (scrolls away), no audio/border. < 1024 = homepage bar.
 - ℹ️ Prefetch 404s in console for `/what-were-about`, `/how-we-sound`, `/how-we-look`, `/the-good-stuff` until those pages exist.
 - ✅ SmoothScroll (Lenis↔ScrollTrigger, `ScrollTrigger.refresh()` after fonts + window load), RevealText (SplitText line mask), Parallax, Magnetic, Cursor, Marquee (velocity, currently unused), PageTransition + TransitionLink — all reduced-motion aware
@@ -65,12 +69,12 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 | How We Sound | 40000535:2003 | ✅ | ✅ `/how-we-sound` (slides 2–5 missing in Figma) |
 | How We Look | 40000535:2357 | ✅ | ✅ `/how-we-look` |
 | Our Logo | 40000535:2521 | ✅ | ✅ `/how-we-look/logo` |
-| Brand Colors | 40000535:885 | ✅ | ✅ `/how-we-look/colors` |
-| Typography | 40000535:1022 | ✅ | ✅ `/how-we-look/typography` (Aa scale-in, alphabet stagger + hover grow, magnetic outline "Download Font", image clip reveal + hover zoom) |
+| Brand Colors | 40000535:885 | ✅ | ✅ `/how-we-look/colors` (Neutrals lead is the two-paragraph Updated Design copy) |
+| Typography | 40000687:928 | ✅ | ✅ `/how-we-look/typography` (Usage section, hero aside, Rule photos) |
 | Visual Style | 40000535:2940 | ✅ | ✅ `/how-we-look/visual-style` |
 | Brand Applications | 40000535:811 | ✅ | ✅ `/how-we-look/brand-applications` |
 | Social Media / Pitch Decks / Print Media | 40000575:727 / :777 / :877 | 🟪 not marked | 🟨 draft — built from Figma as tabs (`/social-media`, `/presentations`, `/print`) |
-| The Good Stuff | 40000551:286 | 🟪 not marked | 🟨 draft (built from Figma, live search + Category filter) |
+| The Good Stuff | 40000551:286 | 🟪 not marked | 🟨 draft (10 cards, Category / Format / Use filters live) |
 | Menu | 40000535:1817 | 🟪 not marked (use component 108:205) | ⬜ |
 
 ## Open questions
@@ -78,8 +82,7 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 - **Home hero logo video:** the video's green is #52C0AC (mint) vs brand Green #50A3A4 used everywhere else (incl. navbar logo right above it). Can Zoe re-export the reveal in #50A3A4, or confirm the mint is intended?
 - Downloadable files (font package, logos) for The Good Stuff — not received yet. Typography "Download Font" ×3 + "Download Font Package" link to `/the-good-stuff` until real files exist.
 - Typography popup copy looks like placeholder/typo, kept verbatim from Figma: "Based from the brand rules and & how the the brand font works."
-- Typography hero right text ("Give it some personality." / "Our graphics are where…") reads like Visual Style copy — confirm with Zoe.
-- Typography "The Rule" grid reuses the same team photo twice (Figma does the same) — confirm or send a second image.
+- Typography hero aside is now the Updated Design copy (“Make it look like us.”). Usage sample CTAs (“CTA Button”) link to `/the-good-stuff` until a real destination exists.
 - New tokens from Figma: `--color-grey-12 #221d1e`, `--color-orange-7 #15110f` (Primary card gradient), `--radius-specimen 30px`.
 - Search icon in navbar — what does it search? (assume: page/section quick search)
 - Menu component sub-links (copy file `108:205`) follow the OLD sitemap — confirm with Zoe which sub-links to show. **Current build:** child pages from SITEMAP.md (What We're About → Who We Are; How We Look → Logo/Colors/Typography/Visual Style/Brand Applications; How We Sound & The Good Stuff → none).
@@ -91,7 +94,6 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 - Image alt texts aren't in Figma — written descriptively for accessibility; Zoe to confirm.
 - ~~Sidebar width 436 vs 440~~ → resolved: 440 (Arpan).
 - Tokens added from Figma variables/values (not in DESIGN_TOKENS.md): `stroke-1 #8AC1C2` (`stroke-fill/stroke-1`), `radius-swatch 20`, `radius-panel 32` (Colors page).
-- Colors: Neutrals subtitle repeats the Secondary one ("For variety, accents, and a little more personality.") in Figma — copied as-is, likely placeholder; Zoe to confirm.
 - Copy-HEX toast text "Copied #XXXXXX" comes from ANIMATION_SPEC §6 (not in Figma).
 - Font-size toggle component (`120:360`) exists — confirm if needed in navbar.
 - Who We Are: "Proactivity" icon in Figma is the search icon recoloured brown `#82615B` — reused as `search-brown.svg`; confirm or send the intended icon.
@@ -108,7 +110,7 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 - Our Logo: typos kept verbatim — "deedesigner logo", "professionalisen", "Dont’s".
 - Our Logo: logo artwork rendered from SVG masks in token green instead of the Figma PNGs (`#45b5a0`); "Do not rotate" example rebuilt from the icon + wordmark SVGs (Figma lost the rotation).
 - Token added: `guide #d9d9d9` (clear-space corner squares).
-- Visual Style: all three section leads are Figma placeholder ("This is just placeholder text…") — kept verbatim; need real copy for Photography, Iconography, Graphic Elements.
+- Visual Style: section leads now match Updated Design (bold kicker + body). Photography photos are unchanged.
 - Visual Style: photos exported from Figma PNGs (1–2.4MB each) and saved as JPG at 2× slot size (50–115KB).
 - Brand Applications: the three tab frames (Social / Decks / Print) aren't marked final — built from Figma as-is, status draft; confirm before launch.
 - Brand Applications: Figma overlaps the second bento row by 61px; that only clears the paragraph at the full 867px column, so below 1440 the rows sit apart (no overlap).
@@ -117,6 +119,6 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 
 - **The Good Stuff:** frame isn't marked FINAL → built as draft from the current Figma copy.
 - **The Good Stuff:** "Download All" has no file/URL — rendered as a non-interactive button (`aria-disabled`). Need the asset pack link.
-- **The Good Stuff:** Format and Use dropdowns have no options in Figma — rendered disabled. Category lists the 8 card titles. What should Format/Use contain?
-- **The Good Stuff:** "View More" has no target — assumed: Logos→Our Logo, Colors→Brand Colors, Typography→Typography, Icons/Photography/Graphic Elements/Custom visual expressions→Visual Style sections, Templates→Brand Applications. Confirm or provide asset library URLs. Item counts (10/10/6/18/20/55/24/76) shown as-is from Figma.
-- **The Good Stuff:** no empty-state copy for a search with no results (grid is just empty; screen readers hear "0 / 8"). Need a line from Zoe. Badge font in Figma is Roboto → rendered in Outfit (brand font).
+- **The Good Stuff:** Format and Use menus now match Figma (`40000645:269`, `40000645:292`). The page frame does not tag a format or use on each card — tags are inferred (Logo/Icon chips SVG+PNG, photography JPG, print templates PDF, colors/type “Other”). Confirm with Zoe. Business Cards and Letterheads are filed under Category “Templates” and link to `/how-we-look/brand-applications/print`.
+- **The Good Stuff:** "View More" has no target — assumed: Logos→Our Logo, Colors→Brand Colors, Typography→Typography, Icons/Photography/Graphic Elements/Custom visual expressions→Visual Style sections, Templates→Brand Applications, Business Cards + Letterheads→Print tab. Confirm or provide asset library URLs. Item counts (10/10/6/18/20/55/24/76/24/76) shown as-is from Figma. Business Cards reuses the Graphic Elements count (24) and Letterheads reuses the Templates count (76) in Figma.
+- **The Good Stuff:** no empty-state copy for a search with no results (grid is just empty; screen readers hear "0 / 10"). Need a line from Zoe. Badge font in Figma is Roboto → rendered in Outfit (brand font).

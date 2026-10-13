@@ -155,11 +155,11 @@ html.lenis body {
   overflow: clip;
 }
 
-/* SplitText line masks */
-.split-mask {
+/* SplitText line masks. Pad so synthetic serif bold isn't clipped. No negative margin — that stacks lines on top of each other and pulls headings out of overflow-x-clip sections. */
+.split-line-mask {
   overflow: clip;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-top: 0.28em;
+  padding-bottom: 0.24em;
 }
 
 /* Hide elements that GSAP will reveal, until JS boots (avoids flash). Reduced motion shows everything. */

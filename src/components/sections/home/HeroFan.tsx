@@ -44,7 +44,10 @@ function FanCard({ card, i, eager }: { card: (typeof CARDS)[number]; i: number; 
 /** Two copies of the fan so the row can slide forever without a gap. */
 export function HeroFan({ className }: { className?: string }) {
   return (
-    <div className={clsx("relative w-full overflow-hidden", className)} style={{ height: "calc(0.238 * max(111.65vw, 920px))" }}>
+    <div
+      className={clsx("relative w-full overflow-hidden [@media(max-height:860px)]:!h-[min(300px,34dvh)]", className)}
+      style={{ height: "calc(0.238 * max(111.65vw, 920px))" }}
+    >
       <div aria-hidden className="hero-glow pointer-events-none absolute inset-y-0 left-0 z-20 w-[24%] bg-gradient-to-r from-white to-transparent" data-reveal />
       <div aria-hidden className="hero-glow pointer-events-none absolute inset-y-0 right-0 z-20 w-[24%] bg-gradient-to-l from-white to-transparent" data-reveal />
       <div className="hero-fan-track absolute top-0 left-1/2 flex will-change-transform">

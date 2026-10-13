@@ -120,8 +120,8 @@ export function HomeHero() {
   );
 
   return (
-    <section ref={root} className="relative z-0">
-      <div className="hero-inner flex w-full min-w-0 origin-top flex-col items-center overflow-hidden pt-[clamp(28px,4.44vw,64px)] pb-[clamp(40px,6vw,88px)]">
+    <section ref={root} className="relative z-0 flex min-h-[calc(100svh-var(--nav-h))] flex-col justify-center">
+      <div className="hero-inner flex w-full min-w-0 origin-top flex-col items-center overflow-hidden pt-[clamp(28px,4.44vw,64px)] pb-[clamp(40px,6vw,88px)] [@media(max-height:860px)]:pt-7 [@media(max-height:860px)]:pb-7">
         <div className="max-w-full overflow-hidden px-gutter">
           <h1 className="hero-word font-serif text-[clamp(48px,9.7vw,140px)] leading-none" data-reveal>
             {hero.title}

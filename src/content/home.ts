@@ -2,16 +2,11 @@
 import { routes } from "./site";
 
 export const hero = {
-  // node 40000595:331 — "deerdesigner" logo + "Brand OS" vector letters
-  title: "Deer Designer Brand OS",
-  tagline: "This is how we do Deer Designer.", // 40000595:324
-  intro: "A guide to the ideas, words, visuals, and little details that make the brand feel like us.", // 40000595:325
-  aside:
-    "Whether you’re designing a campaign, writing a headline, building a presentation, or just wondering which logo to use, you’ll find what you need here.", // 40000595:323
-  images: {
-    desk: { src: "/images/home/hero-desk.webp", alt: "Sketchbook with deer logo sketches on a wooden desk" },
-    moodboard: { src: "/images/home/hero-moodboard.webp", alt: "Moodboard wall of fabric swatches and colour studies" },
-  },
+  // Hero Opt 2 `40000709:393` — "Brand OS" wordmark
+  title: "Brand OS",
+  taglineLead: "This is how we do ", // 40000709:401
+  taglineAccent: "Deer Designer.",
+  intro: "A guide to the ideas, words, visuals, and little details that make the brand feel like us.", // 40000709:402
 } as const;
 
 export type HomeCard = {

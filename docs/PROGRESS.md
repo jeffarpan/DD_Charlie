@@ -34,6 +34,7 @@ Status: ⬜ todo · 🟨 in progress · ✅ done · 🟪 draft (design not final
 - `75c4c37` fix(home): 'One brand…' headline no longer touches / hides behind the leaving card stack — the stack exit and the headline entry now share one linear speed, headline starts one gutter + 5vw behind the last card, then travels on to the Figma rest x. Measured min gap while both visible: 153px @1440, 83px @768, 41px @375; 'O' never covered. End state unchanged.
 - feat(home): hovering the hero lockup (mouse only) replays the logo-reveal video from the start once the intro play has finished; re-hovering mid-play doesn't restart it. Touch devices unchanged.
 - style(type): all DM Serif text is bold site-wide (Chris, 9 Oct) — `.font-serif { font-weight: 700 }` in globals.css. DM Serif Display has no real bold, so it is browser-synthesised. Checked every route at 375/768/1024/1440/1920: every serif element computes 700, no page overflow, no titles clipped.
+- feat(home): Hero Opt 2 (`40000709:379`) replaces the photo-collage lockup. "Brand OS" mask-slides in, 10 tilted cards open from the centre into the Figma fan (white edge glows, left card on top), tagline + intro fade up under the fan. Scroll dim pin unchanged. Reduced motion shows the settled frame. Fan photos are WebP. Old lockup video component is unused on the homepage.
 
 ## Global
 - ✅ Navbar `40000595:306` (+ hide on scroll down / show on up, blur backdrop) — `components/layout/Navbar.tsx`

@@ -11,20 +11,20 @@ const CARDS_IN_FAN = 10;
 
 function fanMotion(root: HTMLElement) {
   const track = root.querySelector<HTMLElement>(".hero-fan-track");
-  const cards = track?.querySelectorAll<HTMLElement>(".hero-fan-card");
-  if (!track || !cards || cards.length <= CARDS_IN_FAN) return null;
+  const cards = track ? [...track.querySelectorAll<HTMLElement>(".hero-fan-card")] : [];
+  if (!track || cards.length <= CARDS_IN_FAN) return null;
   const distance = () => cards[CARDS_IN_FAN].offsetLeft - cards[0].offsetLeft;
   const origin = () => {
     const span = cards[CARDS_IN_FAN - 1].offsetLeft + cards[CARDS_IN_FAN - 1].offsetWidth - cards[0].offsetLeft;
     return -span / 2;
   };
-  return { track, distance, origin };
+  return { track, cards, distance, origin };
 }
 
 /**
  * Figma Hero Opt 2 `40000709:362` (hero frame `40000709:379`).
- * Intro: wordmark mask-slides in, the card fan fades in and keeps sliding on a loop, copy fades up.
- * Scroll still dims the hero while the first card rises over it (ANIMATION_REFERENCE_ZOE §B).
+ * Intro: wordmark mask-slides in, the card fan opens from the centre, copy fades up.
+ * After that entrance the fan keeps sliding. Scroll still dims the hero (ANIMATION_REFERENCE_ZOE §B).
  */
 export function HomeHero() {
   const root = useRef<HTMLElement>(null);
@@ -35,31 +35,65 @@ export function HomeHero() {
       mm.add(REDUCED_MOTION_QUERY, () => {
         gsap.fromTo("[data-reveal]", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 });
         const fan = root.current && fanMotion(root.current);
-        if (fan) gsap.set(fan.track, { x: fan.origin });
+        if (fan) {
+          gsap.set(fan.track, { x: fan.origin });
+          gsap.set(fan.cards.slice(CARDS_IN_FAN), { autoAlpha: 0 });
+        }
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const tl = gsap.timeline({ defaults: { ease: ease.out, duration: 1.1 } });
-        tl.from(".hero-word", { xPercent: -105, autoAlpha: 0, duration: 1.15 }, 0.15)
-          .from(".hero-fan-track", { autoAlpha: 0, duration: 0.9 }, 0.28)
-          .from(".hero-glow", { autoAlpha: 0, duration: 0.9 }, 0.7)
-          .from(".hero-copy", { y: 28, autoAlpha: 0, duration: 0.9, ease: ease.soft, stagger: STEP }, 0.85);
-
         const fan = root.current && fanMotion(root.current);
         if (fan) {
           gsap.set(fan.track, { x: fan.origin });
+          gsap.set(fan.cards.slice(CARDS_IN_FAN), { autoAlpha: 0 });
+        }
+
+        const tl = gsap.timeline({ defaults: { ease: ease.out, duration: 1.1 } });
+        tl.from(".hero-word", { xPercent: -105, autoAlpha: 0, duration: 1.15 }, 0.15);
+        if (fan) {
+          tl.from(
+            fan.cards.slice(0, CARDS_IN_FAN),
+            {
+              x: (i: number) => (4.5 - i) * 118,
+              y: 24,
+              scale: 0.84,
+              autoAlpha: 0,
+              duration: 1.25,
+              stagger: { each: 0.04, from: "center" },
+            },
+            0.28,
+          );
+        }
+        tl.from(".hero-glow", { autoAlpha: 0, duration: 0.9 }, 0.95).from(
+          ".hero-copy",
+          { y: 28, autoAlpha: 0, duration: 0.9, ease: ease.soft, stagger: STEP },
+          1.05,
+        );
+
+        if (fan) {
+          let started = false;
           const loop = gsap.to(fan.track, {
             x: () => fan.origin() - fan.distance(),
             duration: 32,
             ease: "none",
             repeat: -1,
+            paused: true,
           });
           ScrollTrigger.create({
             trigger: root.current,
             start: "top bottom",
             end: "bottom top",
-            onToggle: (self) => loop.paused(!self.isActive),
+            onToggle: (self) => {
+              if (started) loop.paused(!self.isActive);
+            },
           });
+          tl.add(() => {
+            started = true;
+            gsap.set(fan.cards.slice(CARDS_IN_FAN), { autoAlpha: 1 });
+            const el = root.current;
+            const inView = el ? el.getBoundingClientRect().bottom > 0 && el.getBoundingClientRect().top < window.innerHeight : false;
+            loop.paused(!inView);
+          }, 1.95);
         }
 
         gsap.to(".hero-inner", {

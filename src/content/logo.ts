@@ -113,7 +113,7 @@ export type DontKind = "stretch" | "colors" | "effects" | "rotate" | "busy" | "m
 
 export const dosDonts = {
   title: "Do's and Don'ts",
-  lead: "To keep our brand consistent and recognizable, please follow these guidelines on how to use the deedesigner logo correctly",
+  lead: "To keep our brand consistent and recognizable, please follow these guidelines on how to use the deerdesigner logo correctly",
   dos: {
     title: "Do’s",
     lead: "Use the logo as intended to maintain brand consistency, clarity, and visual impact across all touchpoints.",

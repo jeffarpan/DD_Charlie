@@ -9,7 +9,7 @@ import { StaggerReveal } from "@/components/motion/StaggerReveal";
  */
 export function RuleGroup({ children }: { children: ReactNode }) {
   return (
-    <div className="relative">
+    <div className="relative xl:pr-[52px]">
       <span aria-hidden className="absolute top-0 right-[28px] -bottom-[120px] hidden w-px bg-current opacity-40 xl:block" />
       {children}
     </div>

@@ -119,7 +119,7 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 - Tokens added: `black #000` (logo construction card), `light-stroke #e3eeee` (brush panel border).
 - Our Logo: Icon section repeats the wordmark copy ("Color Options — Our wordmark comes in Seaglass and White", "Wordmark in Use") — kept verbatim; needs icon-specific copy?
 - Our Logo: Minimum Size labels say "120 px wide" / "80 px wide" but the dimension captions say "120mm" / "80mm" — which unit is right?
-- Our Logo: typos kept verbatim — "deedesigner logo", "professionalisen", "Dont’s".
+- Our Logo: "deedesigner" in the Do's and Don'ts lead is now "deerdesigner". "professionalisen" and "Dont’s" are still the Figma wording. Body copy in the ruled logo blocks stops 23px before the right vertical rule so it no longer runs through the line.
 - Our Logo: logo artwork rendered from SVG masks in token green instead of the Figma PNGs (`#45b5a0`); "Do not rotate" example rebuilt from the icon + wordmark SVGs (Figma lost the rotation).
 - Token added: `guide #d9d9d9` (clear-space corner squares).
 - Visual Style: section leads now match Updated Design (bold kicker + body). Photography photos are unchanged.

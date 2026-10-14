@@ -45,7 +45,7 @@ export function DosDonts() {
         </RuleBlock>
         <RuleBlock>
           <Heading icon={images.dontHeading} size={26} title={donts.title} lead={donts.lead} tone="text-orange" />
-          <ul className="mt-10 grid gap-x-8 gap-y-10 @min-[560px]:grid-cols-2 lg:mt-[60px] lg:pr-[60px]">
+          <ul className="mt-10 grid gap-x-8 gap-y-10 @min-[560px]:grid-cols-2 lg:mt-[60px]">
             {donts.items.map((item) => (
               <li key={item.kind} data-reveal>
                 <DontTile kind={item.kind} />

@@ -135,7 +135,7 @@ export function HomeHero() {
         <HeroFan className="mt-[clamp(16px,4.2vw,48px)]" />
 
         <p
-          className="hero-copy relative z-30 mx-auto mt-[clamp(4px,0.63vw,9px)] text-center font-serif text-[clamp(22px,2.22vw,32px)] leading-[0.89]"
+          className="hero-copy relative z-30 mx-auto mt-[clamp(20px,2.2vw,32px)] text-center font-serif text-[clamp(22px,2.22vw,32px)] leading-[0.89]"
           style={{ width: "min(calc(100vw - 32px), 463px)", fontWeight: 400, fontSynthesis: "none" }}
           data-reveal
         >

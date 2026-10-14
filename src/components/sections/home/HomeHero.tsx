@@ -120,14 +120,11 @@ export function HomeHero() {
   );
 
   return (
-    <section
-      ref={root}
-      className="relative z-0 flex min-h-[calc(100svh-var(--nav-h))] flex-col justify-center [--hero-pad-top:clamp(28px,4.44vw,64px)] [--hero-title:clamp(48px,9.7vw,140px)] [--hero-gap:clamp(16px,4.2vw,48px)] [--hero-after:calc(clamp(4px,0.63vw,9px)+clamp(22px,2.22vw,32px)+16px+4.5rem+24px)] [--hero-card-w:min(max(15.7vw,129px),max(72px,calc((100svh-var(--nav-h)-var(--hero-pad-top)-var(--hero-title)-var(--hero-gap)-var(--hero-after))/1.546)))] [@media(max-height:860px)]:[--hero-pad-top:28px] [@media(max-height:860px)]:[--hero-gap:16px]"
-    >
-      <div className="hero-inner flex w-full min-w-0 origin-top flex-col items-center overflow-hidden pt-[var(--hero-pad-top)] pb-[clamp(40px,6vw,88px)] [@media(max-height:860px)]:pb-7">
+    <section ref={root} className="relative z-0 flex min-h-[calc(100svh-var(--nav-h))] flex-col justify-center">
+      <div className="hero-inner flex w-full min-w-0 origin-top flex-col items-center overflow-hidden pt-[clamp(28px,4.44vw,64px)] pb-[clamp(40px,6vw,88px)]">
         <div className="max-w-full overflow-hidden px-gutter">
           <h1
-            className="hero-word font-serif text-[length:var(--hero-title)] leading-none"
+            className="hero-word font-serif text-[clamp(48px,9.7vw,140px)] leading-none"
             style={{ fontWeight: 400, fontSynthesis: "none" }}
             data-reveal
           >
@@ -135,7 +132,7 @@ export function HomeHero() {
           </h1>
         </div>
 
-        <HeroFan className="mt-[var(--hero-gap)]" />
+        <HeroFan className="mt-[clamp(16px,4.2vw,48px)]" />
 
         <p
           className="hero-copy relative z-30 mx-auto mt-[clamp(4px,0.63vw,9px)] text-center font-serif text-[clamp(22px,2.22vw,32px)] leading-[0.89]"

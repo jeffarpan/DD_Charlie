@@ -18,7 +18,7 @@ const CARDS: { src: string; rim: string; crop?: { top: string; left: string; wid
 function FanCard({ card, i, eager }: { card: (typeof CARDS)[number]; i: number; eager: boolean }) {
   return (
     <div
-      className="hero-fan-card flex aspect-[247.19/382.18] w-[var(--hero-card-w)] shrink-0 -mr-[calc(var(--hero-card-w)*0.396)] items-center justify-center"
+      className="hero-fan-card flex aspect-[247.19/382.18] w-[max(15.7vw,129px)] shrink-0 -mr-[max(6.22vw,51px)] items-center justify-center"
       style={{ zIndex: 20 - i }}
     >
       <div className="w-[109%] rotate-[23.81deg] skew-x-[23.93deg] scale-y-[0.91]">
@@ -44,7 +44,7 @@ function FanCard({ card, i, eager }: { card: (typeof CARDS)[number]; i: number; 
 /** Two copies of the fan so the row can slide forever without a gap. */
 export function HeroFan({ className }: { className?: string }) {
   return (
-    <div className={clsx("relative h-[calc(1.546*var(--hero-card-w))] w-full overflow-hidden", className)}>
+    <div className={clsx("relative w-full overflow-hidden", className)} style={{ height: "calc(1.546 * max(15.7vw, 129px))" }}>
       <div aria-hidden className="hero-glow pointer-events-none absolute inset-y-0 left-0 z-30 w-[6%] bg-gradient-to-r from-white to-transparent" data-reveal />
       <div aria-hidden className="hero-glow pointer-events-none absolute inset-y-0 right-0 z-30 w-[20%] bg-gradient-to-l from-white from-[18%] to-transparent" data-reveal />
       <div className="hero-fan-track absolute top-0 left-1/2 flex will-change-transform">

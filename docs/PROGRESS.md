@@ -114,7 +114,7 @@ Use copy file key `4w2uK0rUmTkmIiyWptJpz1` (same node IDs).
 - How We Sound: Writing Style laptop image exports at only 900px wide — request a 2× export of node `40000535:2071`.
 - How We Sound: word-list rows bumped from Figma 11.65px to 14px (`text-body-3`) for readability.
 - Tokens added from Figma values: `cream #fef8e9`, `neutral-100/200`, `green-dark #2f7f80`, `orange-dark #b8341a`, `dot #e1e8e9`, `dot-stroke #a9aeaf`, chat mockup `mock-*` colours.
-- How We Look: Typography teaser CTA reads "Logo Guidelines" in Figma (kept verbatim, links to `/how-we-look/typography`) — should it say "Typography"?
+- How We Look: Typography teaser CTA now reads "Typography Guidelines" (Figma said "Logo Guidelines"; Arpan corrected it). It still links to `/how-we-look/typography`.
 - How We Look: palette UI tile is a 2.8MB GIF in Figma — converted to animated WebP (0.9MB) + static last frame for reduced motion. An MP4 export would be lighter still.
 - Tokens added: `black #000` (logo construction card), `light-stroke #e3eeee` (brush panel border).
 - Our Logo: Icon section repeats the wordmark copy ("Color Options — Our wordmark comes in Seaglass and White", "Wordmark in Use") — kept verbatim; needs icon-specific copy?

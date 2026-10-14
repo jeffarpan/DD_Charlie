@@ -56,7 +56,7 @@ SubNav: Voice & Tone · Writing Style · Words & Phrases We Use · Words & Phras
 ## 5. How We Look ✅ `40000535:2357`
 SubNav: Logo & Trademarks · Colors · Typography · Visual Style · Brand Applications
 - Hero "How / We Look" + editorial collage of 4 images + 2 text blocks.
-- Each section = overview teaser with orange CTA to the sub-page: Our Logo (dark, "Logo Guidelines"), Brand Colors (bento of color blocks + photos, "Brand Colors"), Typography (Light 1: specimen cards green/ink/coral — CTA label says "Logo Guidelines" ⚠️ probably should be "Typography"), Visual Style (dark, "Elements Guidelines"), Brand Applications (phone mockup, "Brand Applications").
+- Each section = overview teaser with orange CTA to the sub-page: Our Logo (dark, "Logo Guidelines"), Brand Colors (bento of color blocks + photos, "Brand Colors"), Typography (Light 1: specimen cards green/ink/coral — CTA now "Typography Guidelines"; Figma said "Logo Guidelines"), Visual Style (dark, "Elements Guidelines"), Brand Applications (phone mockup, "Brand Applications").
 
 ## 6. Our Logo ✅ `40000535:2521` (11232 tall — longest)
 SubNav: Our Logo · The Deer & The Pencil · Wordmark · Icon · Minimum Size · Placement Guidelines · Dos and Don'ts
@@ -92,7 +92,7 @@ Hero "The / Good Stuff". "What are you looking for?" + "Download All →" + sear
 
 ## ⚠️ Gaps / questions for Zoe
 1. Placeholder copy: How We Sound (Key Brand Messages, Example Copy), Visual Style (all sections).
-2. How We Look → Typography CTA says "Logo Guidelines" (likely a typo).
+2. How We Look → Typography CTA said "Logo Guidelines" in Figma; the site now says "Typography Guidelines".
 3. The Good Stuff, Menu, Brand-Applications tabs not marked final.
 4. Asset files for downloads (logo pack, font pack) not received.
 5. Search icon — behavior not designed.

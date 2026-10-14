@@ -52,8 +52,8 @@ export const lookTeasers = {
   typography: {
     title: "Typography",
     lead: "Make it look like us.",
-    /** Figma label reads "Logo Guidelines" (likely a typo, logged for Zoe) — kept verbatim. */
-    cta: { label: "Logo Guidelines", href: "/how-we-look/typography" },
+    /** Figma says "Logo Guidelines"; corrected to match this section. */
+    cta: { label: "Typography Guidelines", href: "/how-we-look/typography" },
     primary: {
       sample: "AaBbCcDdEeFfGg",
       alphabet: ["abcdefghijklmnopqrstuvwxyz", "!?%#$@"],

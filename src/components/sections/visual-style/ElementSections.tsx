@@ -15,7 +15,7 @@ export function Iconography() {
     <ShellSection id={s.id} theme={s.theme}>
       <SectionIntro title={iconography.title} kicker={iconography.kicker} body={iconography.body} />
       <div className="relative mt-[55px] pt-[45px]">
-        <span aria-hidden className="absolute top-0 -right-gutter -left-gutter h-px bg-current opacity-40 lg:-left-[48px]" />
+        <span aria-hidden className="bleed-rule absolute top-0 -right-gutter -left-gutter h-px bg-current opacity-40 lg:-left-[48px]" />
         <StaggerReveal badgeStagger={0.04}>
           <ul data-reveal className="flex flex-wrap gap-xs">
             {iconography.icons.map((icon) => (

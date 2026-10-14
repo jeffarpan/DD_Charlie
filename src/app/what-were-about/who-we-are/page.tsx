@@ -18,6 +18,7 @@ export default function WhoWeArePage() {
             inline
             titleIndent="lg:pl-[75px]"
             titleSize="lg:text-[clamp(56px,calc((100vw-563px)*0.178),156px)]"
+            vline="lg:hidden!"
           >
             <div className="max-w-[789px] text-body lg:ml-auto lg:text-right">
               {whoHero.intro.map((p, i) => (

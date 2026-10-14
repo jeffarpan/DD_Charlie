@@ -21,8 +21,10 @@ type PageHeroProps = {
   titleIndent?: string;
   /** Accent on the same line as the title (Figma Who We Are: "Who We Are"). */
   inline?: boolean;
-  /** Position of the vertical grid line (Figma: x1352 = right gutter on most pages; How We Sound x1176). */
+  /** Position of the vertical grid line (Figma: x1352 = right gutter on most pages; How We Sound x1176; Our Logo x1229). Omit with lg:hidden on pages that have no right rule. */
   vline?: string;
+  /** Height of the title frame between the two horizontal rules. Figma is 402 (y245–y647); The Good Stuff is 384 (y629). */
+  frameClass?: string;
 };
 
 const DEFAULT_TITLE_SIZE = "lg:text-[clamp(56px,calc((100vw-var(--spacing-sidebar))*0.16),160px)]";
@@ -41,6 +43,7 @@ export function PageHero({
   titleIndent = "lg:pl-[48px]",
   inline,
   vline = "right-gutter",
+  frameClass = "lg:h-[402px]",
 }: PageHeroProps) {
   const root = useRef<HTMLElement>(null);
   const hasCopy = Boolean(children) || Boolean(intro?.length);
@@ -62,19 +65,20 @@ export function PageHero({
 
   return (
     <header ref={root} className={clsx("relative overflow-hidden pt-10 lg:pt-[245px]", hasCopy && "pb-xl6 lg:pb-[57px]")}>
-      <div className="relative py-10 lg:flex lg:h-[402px] lg:items-center lg:py-0">
+      <span aria-hidden className="absolute inset-y-0 left-0 z-20 hidden w-px bg-ink/40 lg:block" />
+      <div className={clsx("relative py-10 lg:flex lg:items-center lg:py-0", frameClass)}>
         <span aria-hidden className="hero-hline absolute inset-x-0 top-0 h-px origin-left bg-ink/40" />
         <span aria-hidden className="hero-hline absolute inset-x-0 bottom-0 h-px origin-left bg-ink/40" />
         <span aria-hidden className={clsx("hero-vline absolute inset-y-0 hidden w-px origin-top bg-ink/40 lg:block", vline)} />
         <h1 className={clsx("px-gutter font-serif text-[clamp(48px,15vw,96px)] leading-[0.84]", titleIndent, titleSize)}>
-          <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
+          <span className="block overflow-hidden pb-[0.38em] -mb-[0.38em]">
             <span className="hero-title-line block">
               {title}
               {inline && accent && <span className="text-green"> {accent}</span>}
             </span>
           </span>
           {accent && !inline && (
-            <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]" style={{ paddingLeft: accentIndent }}>
+            <span className="block overflow-hidden pb-[0.38em] -mb-[0.38em]" style={{ paddingLeft: accentIndent }}>
               <span className="hero-title-line block text-green">{accent}</span>
             </span>
           )}

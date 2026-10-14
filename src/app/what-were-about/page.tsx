@@ -12,7 +12,7 @@ export default function WhatWereAboutPage() {
     <main>
       <InnerPageShell
         sections={aboutSections}
-        hero={<PageHero title={aboutHero.title} accent={aboutHero.accent} accentIndent="0.06em" />}
+        hero={<PageHero title={aboutHero.title} accent={aboutHero.accent} accentIndent="0.06em" vline="lg:hidden!" />}
       >
         <WhoWeAreSection />
         <WhyWeDoIt />

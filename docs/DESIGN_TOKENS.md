@@ -48,7 +48,7 @@ Responsive gutter: `clamp(16px, 6vw, 88px)`.
 
 ## Layout
 - Desktop design width: **1440px**. Max content width 1264px.
-- Inner pages: left column (sub-nav) ≈ 440px wide, with a thin vertical divider line; content right.
+- Inner pages: left column (sub-nav) to the vertical rule at x436, content starts at x485.
 - Thin 1px grid lines (`#191516` at low opacity / `#E3E9EA`) separate hero blocks — part of the look, keep them.
 - Radii: cards ~16–24px, buttons pill/8px — confirm from Figma per component.
 

@@ -123,7 +123,11 @@ export function HomeHero() {
     <section ref={root} className="relative z-0 flex min-h-[calc(100svh-var(--nav-h))] flex-col justify-center">
       <div className="hero-inner flex w-full min-w-0 origin-top flex-col items-center overflow-hidden pt-[clamp(28px,4.44vw,64px)] pb-[clamp(40px,6vw,88px)] [@media(max-height:860px)]:pt-7 [@media(max-height:860px)]:pb-7">
         <div className="max-w-full overflow-hidden px-gutter">
-          <h1 className="hero-word font-serif text-[clamp(48px,9.7vw,140px)] leading-none" data-reveal>
+          <h1
+            className="hero-word font-serif text-[clamp(48px,9.7vw,140px)] leading-none"
+            style={{ fontWeight: 400, fontSynthesis: "none" }}
+            data-reveal
+          >
             {hero.title}
           </h1>
         </div>
@@ -132,7 +136,7 @@ export function HomeHero() {
 
         <p
           className="hero-copy relative z-30 mx-auto mt-[clamp(4px,0.63vw,9px)] text-center font-serif text-[clamp(22px,2.22vw,32px)] leading-[0.89]"
-          style={{ width: "min(calc(100vw - 32px), 463px)" }}
+          style={{ width: "min(calc(100vw - 32px), 463px)", fontWeight: 400, fontSynthesis: "none" }}
           data-reveal
         >
           {hero.taglineLead}

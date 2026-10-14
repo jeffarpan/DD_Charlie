@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { footer } from "@/content/site";
@@ -11,6 +12,7 @@ import { useSmoothScroll } from "@/components/motion/SmoothScroll";
 export function Footer() {
   const root = useRef<HTMLElement>(null);
   const { scrollTo } = useSmoothScroll();
+  const ruled = usePathname() !== "/";
 
   useGSAP(
     () => {
@@ -23,15 +25,16 @@ export function Footer() {
             "--draw": "360deg",
             duration: 2.4,
             ease: "power2.inOut",
+            immediateRender: false,
             scrollTrigger: { trigger: root.current, start: "top 85%", once: true },
           },
         );
         gsap.from(".footer-top", {
-          y: 40,
-          autoAlpha: 0,
+          y: 24,
           duration: 1,
           ease: "expo.out",
-          scrollTrigger: { trigger: root.current, start: "top 70%", once: true },
+          immediateRender: false,
+          scrollTrigger: { trigger: root.current, start: "top 80%", once: true },
         });
       });
       return () => mm.revert();
@@ -44,9 +47,10 @@ export function Footer() {
       ref={root}
       className="relative isolate flex h-[clamp(320px,35.42vw,510px)] items-center justify-end overflow-hidden bg-ink px-gutter"
     >
+      {ruled && <span aria-hidden className="absolute inset-y-0 left-sidebar z-20 hidden w-px bg-white/40 lg:block" />}
       <div
         aria-hidden
-        className="footer-antler absolute top-[-14.83vw] left-[-32.78vw] -z-10 aspect-[1512/1346] w-[105vw] max-lg:top-[-30vw] max-lg:left-[-70vw] max-lg:w-[170vw]"
+        className="footer-antler pointer-events-none absolute top-[-14.83vw] left-[-32.78vw] z-0 aspect-[1512/1346] w-[105vw] max-lg:top-[-30vw] max-lg:left-[-70vw] max-lg:w-[170vw]"
         style={{
           WebkitMaskImage: "url(/svg/footer-antler.svg)",
           maskImage: "url(/svg/footer-antler.svg)",
@@ -55,7 +59,7 @@ export function Footer() {
           background: "conic-gradient(from 200deg at 45% 60%, var(--color-white) var(--draw, 360deg), transparent 0)",
         }}
       />
-      <Magnetic className="footer-top">
+      <Magnetic className="footer-top relative z-10">
         <button
           type="button"
           onClick={() => scrollTo(0)}

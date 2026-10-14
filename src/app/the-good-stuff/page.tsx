@@ -24,6 +24,7 @@ export default function TheGoodStuffPage() {
             accentIndent="-0.086em"
             titleSize="lg:text-[clamp(56px,calc((100vw-var(--spacing-sidebar))*0.151),151px)]"
             vline="lg:hidden!"
+            frameClass="lg:h-[384px]"
           >
             <p className="ml-auto max-w-[584px] text-right text-body">{goodHero.intro[0]}</p>
           </PageHero>

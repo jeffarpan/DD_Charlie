@@ -19,7 +19,7 @@ export function RuleGroup({ children }: { children: ReactNode }) {
 export function RuleBlock({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <StaggerReveal className={clsx("relative mt-12 pt-12 lg:mt-[50px] lg:pt-[50px]", className)}>
-      <span aria-hidden className="absolute top-0 -right-gutter -left-gutter h-px bg-current opacity-40 lg:-left-[48px]" />
+      <span aria-hidden className="bleed-rule absolute top-0 -right-gutter -left-gutter h-px bg-current opacity-40 lg:-left-[48px]" />
       {children}
     </StaggerReveal>
   );

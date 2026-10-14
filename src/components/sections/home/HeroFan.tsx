@@ -18,8 +18,8 @@ const CARDS: { src: string; rim: string; crop?: { top: string; left: string; wid
 function FanCard({ card, i, eager }: { card: (typeof CARDS)[number]; i: number; eager: boolean }) {
   return (
     <div
-      className="hero-fan-card flex aspect-[247.19/382.18] w-[max(17.166vw,141.45px)] shrink-0 -mr-[max(6.806vw,56.08px)] items-center justify-center"
-      style={{ zIndex: CARDS.length - (i % CARDS.length) }}
+      className="hero-fan-card flex aspect-[247.19/382.18] w-[max(15.7vw,129px)] shrink-0 -mr-[max(6.22vw,51px)] items-center justify-center"
+      style={{ zIndex: 20 - i }}
     >
       <div className="w-[109%] rotate-[23.81deg] skew-x-[23.93deg] scale-y-[0.91]">
         <div
@@ -46,13 +46,15 @@ export function HeroFan({ className }: { className?: string }) {
   return (
     <div
       className={clsx("relative w-full overflow-hidden [@media(max-height:860px)]:!h-[min(300px,34dvh)]", className)}
-      style={{ height: "calc(0.238 * max(111.65vw, 920px))" }}
+      style={{ height: "calc(1.546 * max(15.7vw, 129px))" }}
     >
-      <div aria-hidden className="hero-glow pointer-events-none absolute inset-y-0 left-0 z-20 w-[24%] bg-gradient-to-r from-white to-transparent" data-reveal />
-      <div aria-hidden className="hero-glow pointer-events-none absolute inset-y-0 right-0 z-20 w-[24%] bg-gradient-to-l from-white to-transparent" data-reveal />
+      <div aria-hidden className="hero-glow pointer-events-none absolute inset-y-0 left-0 z-30 w-[6%] bg-gradient-to-r from-white to-transparent" data-reveal />
+      <div aria-hidden className="hero-glow pointer-events-none absolute inset-y-0 right-0 z-30 w-[20%] bg-gradient-to-l from-white from-[18%] to-transparent" data-reveal />
       <div className="hero-fan-track absolute top-0 left-1/2 flex will-change-transform">
         {[0, 1].flatMap((copy) =>
-          CARDS.map((card, i) => <FanCard key={`${copy}-${card.src}`} card={card} i={i} eager={copy === 0 && i < 6} />),
+          CARDS.map((card, i) => (
+            <FanCard key={`${copy}-${card.src}`} card={card} i={copy * CARDS.length + i} eager={copy === 0 && i < 6} />
+          )),
         )}
       </div>
     </div>

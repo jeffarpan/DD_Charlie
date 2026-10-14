@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import clsx from "clsx";
 import { ScrollTrigger } from "@/lib/gsap";
 import { useSmoothScroll } from "@/components/motion/SmoothScroll";
@@ -31,9 +31,49 @@ function useActiveSection(sections: SubNavSection[]) {
  * Figma sub-menu (Colors 40000535:893): Outfit 18 · gap 8 at x88. Sits at y245 in the hero, then sticks at y120.
  * Inactive items inherit the page colour at 60%; active = Bold, Green on light/tint, Orange on dark. < 1024px: chip bar.
  */
+/** Inactive labels sit on whatever section is behind them, so each one takes that section's ink. */
+function useBehindDark(list: RefObject<HTMLUListElement | null>) {
+  const [flags, setFlags] = useState<boolean[]>([]);
+  useEffect(() => {
+    const read = () => {
+      const items = list.current?.querySelectorAll("li");
+      if (!items?.length) return;
+      const next = [...items].map((li) => {
+        const r = li.getBoundingClientRect();
+        const theme = document
+          .elementsFromPoint(r.left + 12, r.top + r.height / 2)
+          .map((el) => el.closest("[data-theme]"))
+          .find(Boolean)
+          ?.getAttribute("data-theme");
+        return theme === "dark";
+      });
+      setFlags((prev) => (prev.length === next.length && prev.every((v, i) => v === next[i]) ? prev : next));
+    };
+    read();
+    const trigger = ScrollTrigger.create({ start: 0, end: "max", onUpdate: read });
+    window.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("resize", read);
+    return () => {
+      trigger.kill();
+      window.removeEventListener("scroll", read);
+      window.removeEventListener("resize", read);
+    };
+  }, [list]);
+  return flags;
+}
+
 function useGoTo() {
   const { scrollTo } = useSmoothScroll();
-  return (id: string) => scrollTo(`#${id}`, { offset: -24 });
+  return (id: string) => {
+    const section = document.getElementById(id);
+    const heading = section?.querySelector("h1, h2");
+    if (!(heading instanceof HTMLElement)) {
+      scrollTo(`#${id}`);
+      return;
+    }
+    const topGap = window.matchMedia("(min-width: 1024px)").matches ? 40 : 88;
+    scrollTo(heading, { offset: -topGap });
+  };
 }
 
 export function SubNavSidebar({ sections }: SubNavProps) {
@@ -41,6 +81,7 @@ export function SubNavSidebar({ sections }: SubNavProps) {
   const go = useGoTo();
   const list = useRef<HTMLUListElement>(null);
   const [bar, setBar] = useState({ y: 0, h: 0 });
+  const onDark = useBehindDark(list);
   const dark = sections[active]?.theme === "dark";
 
   useLayoutEffect(() => {
@@ -71,8 +112,12 @@ export function SubNavSidebar({ sections }: SubNavProps) {
                   onClick={() => go(s.id)}
                   aria-current={i === active ? "true" : undefined}
                   className={clsx(
-                    "text-left transition-[color,opacity] duration-300",
-                    i === active ? clsx("font-bold", dark ? "text-orange" : "text-green") : "opacity-60 hover:opacity-100",
+                    "text-left",
+                    i === active
+                      ? clsx("font-bold", dark ? "text-orange" : "text-green")
+                      : onDark[i]
+                        ? "text-white/60 hover:text-white"
+                        : "text-ink/60 hover:text-ink",
                   )}
                 >
                   {s.label}

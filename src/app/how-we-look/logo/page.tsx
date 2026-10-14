@@ -16,7 +16,14 @@ export default function LogoPage() {
       <InnerPageShell
         sections={logoSections}
         hero={
-          <PageHero title={logoHero.title} accent={logoHero.accent} inline titleIndent="lg:pl-[75px]" vline="left-[73.7%]">
+          <PageHero
+            title={logoHero.title}
+            accent={logoHero.accent}
+            inline
+            titleIndent="lg:pl-[75px]"
+            vline="left-[79%]"
+            titleSize="lg:text-[clamp(56px,calc((73.7vw-435px)/4.15),160px)]"
+          >
             <LogoHeroContent />
           </PageHero>
         }

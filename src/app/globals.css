@@ -61,7 +61,7 @@
   --spacing-3xl: 24px;
   --spacing-xl6: 72px;
   --spacing-gutter: clamp(16px, 6.111vw, 88px);
-  --spacing-sidebar: 440px;
+  --spacing-sidebar: 436px;
 
   --radius-btn: 12px;
   --radius-card: 15px;
@@ -155,6 +155,15 @@ html.lenis body {
   overflow: clip;
 }
 
+/* Section hairlines. Figma draws them from the sidebar rule to the frame edge (Minimum Size vector is 1087 wide, starting 51px left of the 867 column). Above 1440 the column stops growing, so the line has to keep going to the viewport edge. */
+@media (min-width: 1024px) {
+  .bleed-rule {
+    left: calc(-1 * var(--bleed-inset, 48px));
+    right: auto;
+    width: calc(100vw - var(--spacing-sidebar));
+  }
+}
+
 /* SplitText line masks. Pad so synthetic serif bold isn't clipped. No negative margin — that stacks lines on top of each other and pulls headings out of overflow-x-clip sections. */
 .split-line-mask {
   overflow: clip;
@@ -167,12 +176,6 @@ html.lenis body {
   html.js [data-reveal] {
     visibility: hidden;
   }
-}
-
-/* Inner pages: once InnerPageShell animates the page colour, sections inherit it instead of painting their own. */
-.shell-live [data-theme] {
-  background-color: transparent;
-  color: inherit;
 }
 
 @media (prefers-reduced-motion: reduce) {

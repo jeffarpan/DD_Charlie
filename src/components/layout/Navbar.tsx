@@ -90,7 +90,7 @@ export function Navbar(props: NavbarProps) {
       <header
         ref={bar}
         className={clsx(
-          "fixed inset-x-0 top-0 z-50 flex h-[var(--nav-h)] items-center justify-between border-b border-ink/40 px-gutter transition-colors duration-300",
+          "fixed inset-x-0 top-0 z-50 flex h-[var(--nav-h)] items-center justify-between px-gutter transition-colors duration-300",
           scrolled ? "bg-white/85 backdrop-blur-md" : "bg-white",
           inner && "lg:hidden",
         )}

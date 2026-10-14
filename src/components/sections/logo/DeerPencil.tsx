@@ -42,21 +42,21 @@ export function DeerPencil() {
   );
 
   return (
-    <ShellSection id={logoSections[0].id} theme={logoSections[0].theme} className="lg:pt-[106px]">
+    <ShellSection id={logoSections[0].id} theme={logoSections[0].theme} className="lg:pt-[106px] lg:pl-[55px]">
       <SectionTitle title={deerPencil.title} />
       <div
         ref={card}
-        className="group/deer mt-10 flex aspect-[861/549] items-center justify-center rounded-card bg-white text-green lg:mt-[60px]"
+        className="group/deer mt-10 flex aspect-[861/549] w-full max-w-[861px] items-center justify-center rounded-card bg-white text-green lg:mt-[60px]"
       >
         <IconMark label="Deer Designer deer icon" className="deer-mark w-[51.9%] transition-transform duration-700 ease-out-expo group-hover/deer:scale-[1.04]" />
       </div>
-      <StaggerReveal className="relative mt-16 grid gap-12 pt-16 md:grid-cols-2 md:gap-0 lg:mt-[106px] lg:pt-[114px]">
-        <span aria-hidden className="absolute top-0 -right-gutter -left-gutter h-px bg-current opacity-40 lg:-left-[48px]" />
-        <span aria-hidden className="absolute top-0 left-1/2 -bottom-[120px] hidden w-px bg-current opacity-40 md:block" />
+      <StaggerReveal className="relative mt-16 grid max-w-[857px] gap-12 pt-16 md:grid-cols-[minmax(0,341px)_minmax(0,369px)] md:justify-between md:gap-0 lg:mt-[106px] lg:ml-[4px] lg:pt-[114px] lg:[--bleed-inset:59px]">
+        <span aria-hidden className="bleed-rule absolute top-0 -right-gutter -left-gutter h-px bg-current opacity-40" />
+        <span aria-hidden className="absolute top-0 left-[426px] -bottom-xl6 hidden w-px bg-current opacity-40 md:block lg:-bottom-[120px]" />
         {[deer, pencil].map((col, i) => (
-          <div key={col.title} data-reveal className={i === 0 ? "md:pr-10 lg:pl-[7px]" : "md:pl-10 lg:pl-[62px]"}>
+          <div key={col.title} data-reveal className={i === 0 ? "max-w-[341px]" : "max-w-[369px]"}>
             <h3 className="font-serif text-[28px] leading-[0.89]">{col.title}</h3>
-            <div className="mt-[18px] max-w-[369px] text-body-3">
+            <div className="mt-[18px] text-body-3">
               <Paragraphs body={col.body} />
             </div>
           </div>

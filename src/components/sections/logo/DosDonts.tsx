@@ -31,8 +31,8 @@ export function DosDonts() {
           <Heading icon={images.check} size={27} title={dos.title} lead={dos.lead} tone="text-green" />
           <ul className="mt-10 flex flex-col gap-8 lg:mt-[60px]">
             {dos.items.map((item) => (
-              <li key={item.kind} data-reveal className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
-                <div className="sm:w-[377px] sm:shrink-0">
+              <li key={item.kind} data-reveal className="flex flex-col gap-5 @min-[680px]:flex-row @min-[680px]:items-center @min-[680px]:gap-8">
+                <div className="@min-[680px]:w-[377px] @min-[680px]:shrink-0">
                   <DoTile kind={item.kind} />
                 </div>
                 <div className="sm:max-w-[300px]">
@@ -45,7 +45,7 @@ export function DosDonts() {
         </RuleBlock>
         <RuleBlock>
           <Heading icon={images.dontHeading} size={26} title={donts.title} lead={donts.lead} tone="text-orange" />
-          <ul className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-[60px] lg:pr-[60px]">
+          <ul className="mt-10 grid gap-x-8 gap-y-10 @min-[560px]:grid-cols-2 lg:mt-[60px] lg:pr-[60px]">
             {donts.items.map((item) => (
               <li key={item.kind} data-reveal>
                 <DontTile kind={item.kind} />

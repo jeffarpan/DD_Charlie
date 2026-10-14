@@ -2,6 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import clsx from "clsx";
+import { useSmoothScroll } from "@/components/motion/SmoothScroll";
 import { StaggerReveal } from "@/components/motion/StaggerReveal";
 import { SvgMask } from "@/components/ui/SvgMask";
 import { appTabs, type AppTabId } from "@/content/brand-applications";
@@ -16,12 +17,20 @@ type AppsTabsProps = { initial: AppTabId; panels: Record<AppTabId, ReactNode> };
 export function AppsTabs({ initial, panels }: AppsTabsProps) {
   const [active, setActive] = useState<AppTabId>(initial);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const { scrollTo } = useSmoothScroll();
 
   const select = (i: number) => {
     const tab = appTabs[i];
+    const y = window.scrollY;
     setActive(tab.id);
-    refs.current[i]?.focus();
+    refs.current[i]?.focus({ preventScroll: true });
     window.history.replaceState(null, "", tab.href);
+    // Next scrolls to the top when the tab URL changes. Put the page back where it was.
+    const restore = () => scrollTo(y, { immediate: true });
+    restore();
+    requestAnimationFrame(restore);
+    window.setTimeout(restore, 0);
+    window.setTimeout(restore, 50);
   };
 
   const onKey = (e: KeyboardEvent, i: number) => {

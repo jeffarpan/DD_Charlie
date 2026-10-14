@@ -44,7 +44,7 @@ export function MinimumSize() {
       <RuleGroup>
         <RuleBlock>
           <SubTitle>{minimumSize.subtitle}</SubTitle>
-          <div className="mt-10 grid max-w-[838px] gap-12 sm:grid-cols-2 sm:gap-8 lg:mt-[60px]">
+          <div className="mt-10 grid max-w-[838px] gap-12 @min-[560px]:grid-cols-2 @min-[560px]:gap-8 lg:mt-[60px]">
             <SizeColumn spec={minimumSize.digital} />
             <SizeColumn spec={minimumSize.small} />
           </div>

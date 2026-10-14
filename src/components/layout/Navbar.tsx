@@ -61,7 +61,9 @@ function SearchButton() {
  */
 export function Navbar(props: NavbarProps) {
   const bar = useRef<HTMLElement>(null);
+  const logoWrap = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [logoClear, setLogoClear] = useState(true);
   const inner = usePathname() !== routes.home;
 
   useGSAP(() => {
@@ -73,6 +75,12 @@ export function Navbar(props: NavbarProps) {
       onUpdate: (self) => {
         const past = self.scroll() > el.offsetHeight;
         setScrolled(self.scroll() > 4);
+        const nav = document.querySelector("aside nav");
+        const logo = logoWrap.current;
+        if (nav && logo) {
+          const hit = nav.getBoundingClientRect().top < logo.getBoundingClientRect().bottom - 2;
+          setLogoClear((clear) => (clear === !hit ? clear : !hit));
+        }
         gsap.to(el, {
           yPercent: past && self.direction === 1 ? -100 : 0,
           duration: 0.5,
@@ -106,7 +114,13 @@ export function Navbar(props: NavbarProps) {
 
       {inner && (
         <>
-          <div className="fixed top-[calc(var(--nav-py)+(var(--nav-ctl)-var(--nav-logo))/2)] left-gutter z-50 hidden lg:block">
+          <div
+            ref={logoWrap}
+            className={clsx(
+              "fixed top-[calc(var(--nav-py)+(var(--nav-ctl)-var(--nav-logo))/2)] left-gutter z-50 hidden transition-opacity duration-300 lg:block",
+              logoClear ? "opacity-100" : "pointer-events-none opacity-0",
+            )}
+          >
             <LogoAndBurger {...props} />
           </div>
           <div className="absolute top-[var(--nav-py)] right-gutter z-40 hidden lg:block">

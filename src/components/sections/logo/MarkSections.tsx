@@ -51,7 +51,7 @@ export function WordmarkSection() {
           <div className="mt-5">
             <ColorsLead copy={wordmark.colors} />
           </div>
-          <div className="mt-10 grid max-w-[774px] gap-5 sm:grid-cols-2 lg:mt-[60px]">
+          <div className="mt-10 grid max-w-[774px] gap-5 @min-[560px]:grid-cols-2 lg:mt-[60px]">
             {(["bg-light-1 text-green", "bg-green text-white"] as const).map((tone) => (
               <div key={tone} data-reveal className={`flex h-[114px] items-center justify-center rounded-card px-10 py-[30px] ${tone}`}>
                 <WordmarkMark label="Deer Designer wordmark" className="h-full max-w-full" />
@@ -70,8 +70,8 @@ export function IconSection() {
   const s = logoSections[2];
   return (
     <ShellSection id={s.id} theme={s.theme}>
-      <div className="flex flex-col gap-10 md:flex-row md:items-start md:gap-[60px]">
-        <StaggerReveal className="md:w-[509px] md:shrink-0">
+      <div className="flex flex-col gap-10 @min-[780px]:flex-row @min-[780px]:items-start @min-[780px]:gap-[60px]">
+        <StaggerReveal className="min-w-0 @min-[780px]:w-[509px] @min-[780px]:shrink-0">
           <SectionTitle title={icon.title} />
           <Copy lines={icon.lead} className="mt-5 text-body" />
         </StaggerReveal>
@@ -92,7 +92,7 @@ export function IconSection() {
           <div className="mt-5">
             <ColorsLead copy={icon.colors} />
           </div>
-          <div className="mt-10 grid max-w-[808px] gap-5 sm:grid-cols-2 lg:mt-[60px]">
+          <div className="mt-10 grid max-w-[808px] gap-5 @min-[560px]:grid-cols-2 lg:mt-[60px]">
             {(["bg-light-1 text-green", "bg-green text-white"] as const).map((tone) => (
               <div key={tone} data-reveal className={`flex items-center justify-center rounded-card p-10 ${tone}`}>
                 <IconMark label="Deer Designer icon" className="w-full max-w-[284px]" />

@@ -40,7 +40,7 @@ export function ShellSection({ id, theme = "light", className, wide, children }:
     <section id={id} data-theme={theme} className={clsx(themeBg[theme], "relative scroll-mt-16 overflow-x-clip lg:pl-sidebar")}>
       <span aria-hidden className="absolute inset-y-0 left-sidebar z-20 hidden w-px bg-current/40 lg:block" />
       <div className={clsx("px-gutter py-xl6 lg:py-[120px] lg:pr-gutter", wide ? "lg:pl-[37px]" : "lg:pl-[48px]", className)}>
-        <div className={wide ? "max-w-[879px]" : "max-w-[867px]"}>{children}</div>
+        <div className={clsx("@container", wide ? "max-w-[879px]" : "max-w-[867px]")}>{children}</div>
       </div>
     </section>
   );

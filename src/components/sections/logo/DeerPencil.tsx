@@ -50,17 +50,23 @@ export function DeerPencil() {
       >
         <IconMark label="Deer Designer deer icon" className="deer-mark w-[51.9%] transition-transform duration-700 ease-out-expo group-hover/deer:scale-[1.04]" />
       </div>
-      <StaggerReveal className="relative mt-16 grid max-w-[857px] gap-12 pt-16 md:grid-cols-[minmax(0,341px)_minmax(0,369px)] md:justify-between md:gap-0 lg:mt-[106px] lg:ml-[4px] lg:pt-[114px] lg:[--bleed-inset:59px]">
-        <span aria-hidden className="bleed-rule absolute top-0 -right-gutter -left-gutter h-px bg-current opacity-40" />
-        <span aria-hidden className="absolute top-0 left-[426px] -bottom-xl6 hidden w-px bg-current opacity-40 md:block lg:-bottom-[120px]" />
-        {[deer, pencil].map((col, i) => (
-          <div key={col.title} data-reveal className={i === 0 ? "max-w-[341px]" : "max-w-[369px]"}>
-            <h3 className="font-serif text-[28px] leading-[0.89]">{col.title}</h3>
-            <div className="mt-[18px] text-body-3">
-              <Paragraphs body={col.body} />
-            </div>
+      <StaggerReveal className="relative mt-16 grid max-w-[857px] gap-12 pt-16 @min-[640px]:grid-cols-[minmax(0,341px)_minmax(24px,1fr)_minmax(0,369px)] @min-[640px]:gap-0 lg:mt-[106px] lg:ml-[4px] lg:pt-[114px] lg:[--bleed-inset:59px]">
+        <span aria-hidden className="bleed-rule pointer-events-none absolute top-0 -right-gutter -left-gutter h-px bg-current opacity-40" />
+        <div data-reveal className="min-w-0 @min-[640px]:col-start-1 @min-[640px]:max-w-[341px]">
+          <h3 className="font-serif text-[28px] leading-[0.89]">{deer.title}</h3>
+          <div className="mt-[18px] text-body-3">
+            <Paragraphs body={deer.body} />
           </div>
-        ))}
+        </div>
+        <span aria-hidden className="relative hidden @min-[640px]:col-start-2 @min-[640px]:block">
+          <span className="absolute top-0 -bottom-xl6 w-px bg-current opacity-40 lg:-bottom-[120px]" style={{ left: "calc(100% * 85 / 147)" }} />
+        </span>
+        <div data-reveal className="min-w-0 @min-[640px]:col-start-3 @min-[640px]:max-w-[369px]">
+          <h3 className="font-serif text-[28px] leading-[0.89]">{pencil.title}</h3>
+          <div className="mt-[18px] text-body-3">
+            <Paragraphs body={pencil.body} />
+          </div>
+        </div>
       </StaggerReveal>
     </ShellSection>
   );

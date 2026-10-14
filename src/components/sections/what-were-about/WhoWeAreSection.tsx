@@ -36,20 +36,20 @@ export function WhoWeAreSection() {
 
   return (
     <ShellSection id={aboutSections[0].id} theme={aboutSections[0].theme}>
-      <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-8 @min-[640px]:flex-row @min-[640px]:items-end @min-[640px]:justify-between">
         <SectionTitle title={whoWeAre.title} lead={whoWeAre.lead} className="max-w-[648px]" />
         <Magnetic className="shrink-0 self-start md:self-auto">
           <Button href={whoWeAre.cta.href}>{whoWeAre.cta.label}</Button>
         </Magnetic>
       </div>
 
-      <div ref={root} className="mt-12 flex flex-col gap-[25px] md:mt-[73px] md:h-[550px] md:flex-row">
+      <div ref={root} className="mt-12 flex flex-col gap-[25px] @min-[640px]:mt-[73px] @min-[640px]:h-[550px] @min-[640px]:flex-row">
         <RevealImage
           src={thiago.src}
           alt={thiago.alt}
           sizes="(min-width:768px) 335px, 100vw"
           crop={{ top: "-4.55%", left: "-7.16%", width: "114.33%", height: "104.55%" }}
-          className="h-[480px] shrink-0 bg-ink md:h-full md:w-[335px]"
+          className="h-[480px] bg-ink @min-[640px]:h-full @min-[640px]:w-[335px] @min-[640px]:shrink-0"
         >
           <span aria-hidden className="thiago-arrow absolute bottom-[105px] left-[68px] flex h-[26.656px] w-[20.033px] items-center justify-center">
             <Image src="/images/what-were-about/thiago-arrow.svg" alt="" width={30.5618} height={16.2297} className="h-[13.315px] w-[22.474px] max-w-none rotate-[69.14deg] -scale-y-100" />

@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, type ReactNo
 import { usePathname, useRouter } from "next/navigation";
 import { gsap } from "@/lib/gsap";
 import { ease, prefersReducedMotion } from "@/lib/motion";
+import { routes } from "@/content/site";
 
 type TransitionApi = { navigate: (href: string) => void };
 
@@ -15,6 +16,8 @@ export function usePageTransition(): TransitionApi {
   return ctx;
 }
 
+const brandTabs = (path: string) => path === routes.brandApplications || path.startsWith(`${routes.brandApplications}/`);
+
 /** Green/coral curtain wipe between routes (~0.8s). Reduced motion → plain navigation. */
 export function PageTransition({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -23,6 +26,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const coral = useRef<HTMLDivElement>(null);
   const busy = useRef(false);
   const first = useRef(true);
+  const prevPath = useRef(pathname);
 
   const navigate = useCallback(
     (href: string) => {
@@ -42,10 +46,14 @@ export function PageTransition({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
+    const from = prevPath.current;
+    prevPath.current = pathname;
     if (first.current) {
       first.current = false;
       return;
     }
+    // Tab URLs share one screen. Next still updates the path; don't jump back to the hero.
+    if (brandTabs(from) && brandTabs(pathname)) return;
     window.scrollTo(0, 0);
     if (!busy.current) return;
     gsap

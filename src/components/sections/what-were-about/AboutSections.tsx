@@ -14,13 +14,13 @@ export function WhyWeDoIt() {
   return (
     <ShellSection id={s.id} theme={s.theme}>
       <SectionTitle title={whyWeDoIt.title} lead={whyWeDoIt.lead} className="max-w-[527px]" />
-      <div className="mt-10 flex flex-col gap-[25px] md:h-[350px] md:flex-row md:items-center">
+      <div className="mt-10 flex flex-col gap-[25px] @min-[700px]:h-[350px] @min-[700px]:flex-row @min-[700px]:items-center">
         <RevealImage
           src={whyWeDoIt.image.src}
           alt={whyWeDoIt.image.alt}
           sizes="(min-width:768px) 446px, 120vw"
           crop={{ top: "-44.96%", left: "0%", width: "100%", height: "174.82%" }}
-          className="flex h-[350px] shrink-0 flex-col justify-end rounded-tile p-8 pt-[84px] text-white md:h-full md:w-[445px]"
+          className="flex h-[350px] flex-col justify-end rounded-tile p-8 pt-[84px] text-white @min-[700px]:h-full @min-[700px]:w-[445px] @min-[700px]:shrink-0"
         >
           <span aria-hidden className="absolute inset-0 -z-[1] bg-linear-to-b from-transparent from-42% to-ink/95 to-93%" />
           <p className="text-body-2 font-medium">{whyWeDoIt.eyebrow}</p>
@@ -50,7 +50,7 @@ export function MissionVision() {
   return (
     <ShellSection id={s.id} theme={s.theme}>
       <SectionTitle title={missionVision.title} />
-      <StaggerReveal className="mt-[100px] flex flex-col gap-[90px] md:mt-20 md:flex-row md:gap-[25px]">
+      <StaggerReveal className="mt-[100px] flex flex-col gap-[90px] @min-[640px]:mt-20 @min-[640px]:flex-row @min-[640px]:gap-[25px]">
         {missionVision.cards.map((c) => (
           <div key={c.title} data-reveal className="flex-1">
             <IconBadgeCard title={c.title} body={c.body} icon={c.icon} iconSize={c.iconSize} size="large" className="h-full" />

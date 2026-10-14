@@ -92,7 +92,7 @@ export function CardsStage() {
             animation: tl,
             trigger: el,
             start: "top top",
-            end: () => `+=${tl.duration() * vh() * 0.9}`,
+            end: () => `+=${tl.duration() * vh() * 1.5}`,
             pin: true,
             scrub: 1,
             invalidateOnRefresh: true,
